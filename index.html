@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <meta name="description" content="Selected projects">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1 id="name"></h1>
+      <p class="tagline" id="tagline"></p>
+      <nav class="links" id="links" aria-label="Profile links"></nav>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="wrap toolbar-inner">
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <div class="controls">
+        <label class="sr" for="search">Search projects</label>
+        <input id="search" type="search" placeholder="Search projects or tags">
+        <label class="sr" for="sort">Sort projects</label>
+        <select id="sort">
+          <option value="featured">Featured first</option>
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+          <option value="az">A to Z</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <p>No projects match that search.</p>
+      <button type="button" id="reset">Show all projects</button>
+    </div>
+  </main>
+
+  <footer class="wrap foot" id="foot"></footer>
+
+  <dialog id="dlg" aria-labelledby="dlg-title">
+    <button type="button" class="close" id="dlg-close" aria-label="Close project">Close</button>
+    <div id="dlg-body"></div>
+  </dialog>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
