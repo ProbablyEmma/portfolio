@@ -8,7 +8,7 @@ You only ever edit **content.js**, and drop images/files into their folders.
 1. On github.com, click **New repository**. Name it `your-username.github.io`
    (this gives you the clean address `https://your-username.github.io`). Make it **Public**.
 2. Click **uploading an existing file** and drag in everything from this folder
-   (`index.html`, `style.css`, `app.js`, `content.js`, `README.md`, and the `images` and `files` folders).
+   (`index.html`, `style.css`, `app.js`, `content.js`, and the `images` and `files` folders; `editor.html` and `README.md` are optional).
    Click **Commit changes**.
 3. Go to **Settings > Pages**. Under "Build and deployment", set Source to
    **Deploy from a branch**, choose branch **main** and folder **/ (root)**, then **Save**.
@@ -21,7 +21,23 @@ If you named the repo something else (e.g. `portfolio`), the address is
 
 Open **content.js** on GitHub and click the pencil icon to edit. Change `SITE` (name, tagline, links), then edit the sample projects.
 
-## Add a project
+- **Your photo:** upload it to the `images` folder (e.g. `images/me.jpg`) and set `photo: "images/me.jpg"`. Square photos work best (it is shown as a circle). Use `photo: ""` for none.
+- **Line breaks in the tagline:** write the tagline in `backticks` and press Enter where you want the break.
+
+## The easy way: editor.html (no code editing)
+
+Double-click **editor.html** (in the unzipped folder, on your computer) to open a simple form-based editor. It is not part of the website: you only use it on your own computer.
+
+- Add, edit, duplicate, reorder and delete projects, and edit your name, photo, tagline and buttons.
+- Add any "extra details" (Company, Location, Grade...) with the **+ Add detail** button.
+- **Choose file...** buttons fill in image and file paths for you. You still need to upload the actual image or file into the `images` or `files` folder on GitHub.
+- **Save:** in Chrome or Edge, click **Open content.js** once and pick the content.js in your folder; after that, Save writes straight into it. In other browsers, Save downloads a new content.js that you drop over the old one.
+- Then upload the changed files (content.js plus any new images/files) to GitHub as in the steps above.
+- Prefer not to use a file? **Copy code** copies everything; on GitHub, open content.js, select all, paste, commit.
+
+Saving with the editor rewrites content.js in a tidy format and drops any comments you had in it.
+
+## Or edit by hand: add a project
 
 Copy this block, paste it inside the `PROJECTS = [ ... ]` list (put a comma after the block above it), and fill it in:
 
@@ -29,7 +45,12 @@ Copy this block, paste it inside the `PROJECTS = [ ... ]` list (put a comma afte
   {
     title: "My Project",
     category: "Uni",             // new categories create new filter buttons automatically
-    date: "2026-03",             // YYYY-MM, used for sorting
+    subtitle: "Acme Ltd",        // optional: shows under the title (company, event, course...)
+    date: "2026-03",             // YYYY-MM, used for sorting. Ranges work: "2025-06 to 2025-08" or "2025-06 to present"
+    info: {                      // optional: ANY labels you like, each shown as a row in the detail view
+      "Location": "London, UK",
+      "Supervisor": "Dr Jane Smith"
+    },
     role: "Solo project",        // optional
     featured: false,             // true = shows first by default
     summary: "One sentence that appears on the card.",

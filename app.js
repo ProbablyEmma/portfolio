@@ -26,12 +26,22 @@
     }).join("");
   }
 
-  function fmtDate(d) {
-    const m = /^(\d{4})-(\d{2})$/.exec(d || "");
-    if (!m) return d || "";
+  // Dates can be "2025-05", "2025", or a range like "2025-06 to 2025-08" / "2025-06 to present"
+  function fmtOne(d) {
+    d = String(d || "").trim();
+    if (/^present$/i.test(d)) return "Present";
+    const m = /^(\d{4})-(\d{2})$/.exec(d);
+    if (!m) return d;
     return new Date(Date.UTC(+m[1], +m[2] - 1, 1)).toLocaleDateString("en", { month: "short", year: "numeric", timeZone: "UTC" });
   }
-  const time = (p) => { const t = Date.parse(p.date); return isNaN(t) ? 0 : t; };
+  const fmtDate = (d) => String(d || "").split(/\s+to\s+/i).map(fmtOne).join(" to ");
+  const time = (p) => {
+    const parts = String(p.date || "").split(/\s+to\s+/i);
+    const last = parts[parts.length - 1].trim();
+    if (/^present$/i.test(last)) return Date.now();
+    const t = Date.parse(last);
+    return isNaN(t) ? 0 : t;
+  };
   const ext = (path) => { const m = /\.([a-z0-9]+)(?:$|\?)/i.exec(path || ""); return m ? m[1].toUpperCase() : ""; };
 
   /* ---------- data ---------- */
@@ -48,7 +58,8 @@
   /* ---------- header & footer ---------- */
   document.title = SITE.name + " | Portfolio";
   $("#name").textContent = SITE.name;
-  $("#tagline").textContent = SITE.tagline;
+  $("#tagline").innerHTML = esc(SITE.tagline).replace(/\r?\n/g, "<br>");
+  if (SITE.photo) { const ph = $("#photo"); ph.onerror = () => { ph.hidden = true; }; ph.src = SITE.photo; ph.alt = SITE.name; ph.hidden = false; }
   $("#links").innerHTML = (SITE.links || []).filter((l) => l.url).map((l) =>
     '<a href="' + esc(safeUrl(l.url)) + '"' + (/^(https?:)/.test(l.url) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(l.label) + "</a>").join("");
   $("#foot").textContent = SITE.footer || "";
@@ -64,7 +75,7 @@
     let list = projects.filter((p) => {
       if (state.cat !== "All" && p.category !== state.cat) return false;
       if (!q) return true;
-      return [p.title, p.summary, p.category, p.role, (p.tags || []).join(" ")].join(" ").toLowerCase().includes(q);
+      return [p.title, p.subtitle, p.summary, p.category, p.role, (p.tags || []).join(" "), Object.values(p.info || {}).join(" ")].join(" ").toLowerCase().includes(q);
     });
     const by = {
       featured: (a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || time(b) - time(a),
@@ -90,6 +101,7 @@
         '<div class="card-body">' +
           '<div class="card-meta"><span class="cat">' + esc(p.category) + "</span><span>" + esc(fmtDate(p.date)) + "</span></div>" +
           "<h2>" + esc(p.title) + "</h2>" +
+          (p.subtitle ? '<p class="sub">' + esc(p.subtitle) + "</p>" : "") +
           "<p>" + esc(p.summary) + "</p>" +
           '<div class="tags">' + (p.tags || []).map((t) => '<span class="tag">' + esc(t) + "</span>").join("") + "</div>" +
         "</div></a>").join("");
@@ -101,6 +113,12 @@
 
   /* ---------- project detail dialog ---------- */
   const dlg = $("#dlg");
+
+  function infoHTML(info) {
+    const keys = Object.keys(info || {}).filter((k) => info[k] !== "" && info[k] != null);
+    if (!keys.length) return "";
+    return '<dl class="info">' + keys.map((k) => "<dt>" + esc(k) + "</dt><dd>" + inline(esc(info[k])) + "</dd>").join("") + "</dl>";
+  }
 
   function detailHTML(p) {
     const imgs = p.images;
@@ -117,9 +135,11 @@
 
     return gallery + '<div class="detail">' +
       '<h2 id="dlg-title">' + esc(p.title) + "</h2>" +
+      (p.subtitle ? '<p class="subtitle">' + esc(p.subtitle) + "</p>" : "") +
       '<p class="meta"><span class="cat">' + esc(p.category) + "</span>" +
         (p.date ? "<span>" + esc(fmtDate(p.date)) + "</span>" : "") +
         (p.role ? "<span>" + esc(p.role) + "</span>" : "") + "</p>" +
+      infoHTML(p.info) +
       (p.summary ? '<p class="lead">' + esc(p.summary) + "</p>" : "") +
       '<div class="prose">' + md(p.description) + "</div>" +
       ((p.tags || []).length ? '<div class="tags">' + p.tags.map((t) => '<span class="tag">' + esc(t) + "</span>").join("") + "</div>" : "") +
