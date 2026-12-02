@@ -23,85 +23,72 @@ const PROJECTS = [
     title: "STAGE -- Navigation autonome et interaction avec un robot terrestre via le milieu de la réalité mixte",
     subtitle: "Heudiasyc -- CNRS/UTC UMR 7253",
     category: "Pro",
-    date: "02/2026 - 07/2026",
+    date: "02/2026 - 08/2026",
+    role: "Project réalisé en solo",
     featured: true,
-    summary: "Desktop app for a small library: loans, returns, fines and reports.",
+    summary: "Projet de fin d'études: conception d'un prototype d'interaction homme-machine/homme-robot utilisant la réalité mixte.",
     description: `Final-year software engineering module, graded 82%.
 
-**What I did**
-- Designed the database schema and wrote the data layer
-- Led code reviews and set up automated tests
-- Wrote the fines calculation and the monthly report generator
+**Travaux réalisés**
+- Conception et implémentation en autonomie d’un estimateur d’état 6DoF par fusion de capteurs (suivi optique, IMU, vitesse) à haute précision; développement et intégration de lois de commande et de la boucle de navigation
+- Conception full-stack d’une architecture logicielle modulaire et extensible pour système robotique, facilitant le remplacement de capteurs et de modules
+- Développement d’une chaîne perception–contrôle–jumeau numérique : pont robotique-XR bidirectionnel pour la téléopération et le suivi d’un robot via son jumeau numérique
+- Démo XR sous Unity (Apple Vision Pro) — suivi des mains et interaction gestuelle pour le contrôle du robot
 
-**What I learned:** working in a team on a shared codebase, and why tests save time.`,
-    tags: ["Java", "SQL", "JUnit"],
-    links: [
-      { label: "Source code", url: "https://github.com/your-username/library-system" }
-    ]
+**Ce que j'ai appris**
+- Gérer un projet complexe
+- Mener une étude bibliographique pour mieux cerner une problématique finale
+- Prendre des décisions rapidement et en autonomie face à un projet dynamique
+- Concevoir une architecture modulaire pour assurer sa flexibilité future 
+- Répondre aux besoins dynamiques de mes collaborateurs
+- Devenir autonome sur un grand nombre de technologies différentes, rapidement
+- Communiquer et collaborer dans un environnement de laboratoire de recherche
+
+*Projet confidentiel: code, méthodes précises et résultats obtenus non disponibles*`,
+    tags: ["ROS2", "Python", "C++", "C#", "Unity", "VisionOS", "Polyspatial", "Ubuntu", "Git", "VSLAM", "contrôle", "robotique", "navigation", "UKF", "estimation d'état"]
   },
 
   {
-    title: "Software Engineering Intern",
-    subtitle: "Acme Technologies",
-    category: "Work",
-    date: "2025-06 to 2025-08",
+    title: "STAGE -- Développement d’un outil de calcul de prédimensionnement vibratoire",
+    subtitle: "LASA Paris",
+    category: "Pro",
+    date: "02/2024 - 08/2024",
+    role: "Stagiaire assistant ingénieur",
     featured: true,
-    summary: "Summer internship on the payments platform team.",
-    info: {
-      "Company": "Acme Technologies",
-      "Location": "London, UK (hybrid)",
-      "Duration": "10 weeks",
-      "Team": "Payments platform",
-      "Manager": "Jane Smith"
-    },
-    description: `Worked in a team of six on the service that processes card payments.
+    summary: "Stage niveau bac+3/4 réalisé au sein d'un bureau d'études en acoustique du batiment",
+    description: `**Mes missions**
+- Développement de modules de calcul (VBA/Python) pour un outil de pré-dimensionnement vibro-acoustique interne, appliqué au BTP
+- Assistance dans le cadre de travaux de dimensionnement: simulation de battement, de voirie
+- Participation de campagnes de mesure vibro-acoustique sur site
 
-- Built a retry mechanism that cut failed transactions by 12%
-- Wrote integration tests and fixed 15 bugs
-- Presented my work to the wider engineering team`,
-    tags: ["Python", "AWS", "Testing"]
+**Ce que j'ai appris**
+- La vie au sein d'un bureau d'études
+- Coordonner avec une équipe technique dans la conception de modules de calcul
+- Exploiter des documentations existantes pour informer la création de modules de calcul
+- La prise de mesure en conditions réelles`,
+    tags: ["Python", "VBA", "BTP", "Acoustique", "Vibration", "Mesures"]
   },
 
   {
-    title: "Weather Dashboard",
-    category: "Personal",
-    date: "2025-11",
+    title: "STAGE -- Instrumentation et développement d’un système multi-capteur de perception de l’environnement sur véhicule électrique",
+    subtitle: "Laboratoire pédagogique d’instrumentation de l’IUT d’Orsay",
+    category: "Pro",
+    date: "04/2022-07/2022",
+    role: "Projet en solo",
     featured: true,
-    summary: "A small web dashboard showing a 5-day forecast for saved cities.",
-    description: `Built to practise working with public APIs.
+    summary: "Projet de fin de DUT (3 mois, bac+2) réalisé autour d'une plateforme automobile de l'université (Renault Twizy)",
+    description: `**Mes mission**
+- Réaliser une étude des capteurs existants sur la plateforme automobile en verifiant les résultats du projet étudiant précurseur à ce projet
+- Développer differences chaines de perception de l'environment via la fusion de données multi-capteurs (RGBD/LIDAR) via le framework ROS
+- Calibration et validation des modules développés
+- Représentation de l'IUT d'Orsay au concours inter-universités **UTAC Challenge 2022** contre 9 autres écoles d'ingénieur: **premier prix remporté** dans la catégorie "libre"
 
-It stores your cities in the browser and refreshes the forecast on load. [Try the live demo](https://example.com).`,
-    tags: ["JavaScript", "API", "Web"],
-    links: [
-      { label: "Live demo", url: "https://example.com" },
-      { label: "Source code", url: "https://github.com/your-username/weather-dashboard" }
-    ]
-  },
-
-  {
-    title: "Movie Review Sentiment Analysis",
-    category: "Uni",
-    date: "2024-12",
-    summary: "Classifying 50,000 reviews as positive or negative and comparing three models.",
-    description: `Data mining coursework. I compared logistic regression, Naive Bayes and a small neural network.
-
-The best model reached 89% accuracy. The report covers preprocessing, results and limitations.`,
-    tags: ["Python", "scikit-learn", "Data"],
-    links: [
-      { label: "Notebook", url: "https://github.com/your-username/sentiment-analysis" }
-    ]
-  },
-
-  {
-    title: "Contribution to an Open Source Library",
-    category: "Open source",
-    date: "2025-08",
-    summary: "Fixed a date-parsing bug and added documentation examples.",
-    description: "My first merged pull request. Found the bug while using the library in another project, wrote a failing test, then fixed it.",
-    tags: ["Python", "Testing", "Docs"],
-    links: [
-      { label: "Pull request", url: "https://github.com/example/library/pull/123" }
-    ]
+**Ce que j'ai appris**
+- Gérer un projet complexe en autonomie
+- Exploiter de la documentation et de la littérature existante en fusion de données
+- Communiquer face à une audience, même sans préparation
+- Examiner et évaluer différentes modalités de fusion de données`,
+    tags: ["ROS", "Python", "UTAC", "LIDAR", "RGBD", "RTK", "EV", "Véhicule", "data fusion", "sensor fusion", "ML"]
   }
 
 ];
