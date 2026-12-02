@@ -88,7 +88,11 @@ const PROJECTS = [
 - Exploiter de la documentation et de la littérature existante en fusion de données
 - Communiquer face à une audience, même sans préparation
 - Examiner et évaluer différentes modalités de fusion de données`,
-    tags: ["ROS", "Python", "UTAC", "LIDAR", "RGBD", "RTK", "EV", "Véhicule", "data fusion", "sensor fusion", "ML"]
+    tags: ["ROS", "Python", "UTAC", "LIDAR", "RGBD", "RTK", "EV", "Véhicule", "data fusion", "sensor fusion", "ML"],
+    cover: "images/IMG_20220512_085512.jpg",
+    images: [
+      { src: "images/IMG_20220512_182507.jpg", caption: "Premier prix UTAC" }
+    ]
   }
 
 ];
