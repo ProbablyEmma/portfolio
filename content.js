@@ -57,7 +57,7 @@ Premier essai en février 2022. Deuxième essai à la fin de l'été 2026, avec 
 - Programmation et test de l'IO de la console et de l'émulateur
 - Programmation et test de l'application
 - Intégration des blocs logiciels`,
-    tags: ["C++", "6502", "Émulateur", "Atari", "Atari 2600", "MOS", "8 bit", "rétro"],
+    tags: ["C++", "6502", "Émulateur", "Atari", "Atari 2600", "MOS", "8 bit", "Rétro"],
     cover: "images/Atari-2600-Wood-4Sw-Set.png"
   },
 
@@ -118,7 +118,7 @@ Dans le cadre de ce projet, j'ai agi en tant que cheffe d'équipe:
 - Coordination entre les différents groupes 
 
 Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumentation d'un véhicule électrique.`,
-    tags: ["capteurs", "métrologie", "RGBD", "LIDAR", "véhicule"],
+    tags: ["Capteurs", "Métrologie", "RGBD", "LIDAR", "Véhicule"],
     cover: "images/yoloML.jpeg",
     images: [
       { src: "images/RGBD.jpeg", caption: "Mesure avec caméra RGBD Intel" }
@@ -146,7 +146,7 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
 - Dimensionnement d'un embrayage à force centrifuge
 - Contrôle de servomoteurs à l'aide d'une carte Arduino
 - Démonstration du prototype`,
-    tags: ["CAO", "CAD", "solidworks", "robotics", "arduino", "C", "3D", "mécanique"],
+    tags: ["CAO", "CAD", "SolidWorks", "Robotics", "Arduino", "C", "3D", "Mécanique"],
     cover: "images/IMG_20210607_012835.jpg",
     images: [
       "images/Capture.PNG",
@@ -169,7 +169,7 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
 - Projet centré autour du projet de taxi volant VoloCity en conception pour les JO 2024
 - Réalisation d'une étude concernant les différents composants critiques du taxi volant (châssis, hélices, etc.)
 - Choix motivé de matériaux pour chaque composant en fonction de besoins techniques, commerciaux et environnementaux`,
-    tags: ["RDM", "matériaux", "analyse"],
+    tags: ["RDM", "Matériaux", "Analyse"],
     cover: "images/volocity.jpeg"
   },
 
@@ -191,7 +191,7 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
 - Traitement des données collectées: suppression de faux positifs, extraction de mots-clés
 - Étude des mots-clés et sentiments extraits
 - Étude des sujets de discussion liés à l'IA`,
-    tags: ["R", "Python", "data science", "Twitter", "X", "IA", "ChatGPT", "MidJourney"],
+    tags: ["R", "Python", "Data science", "Twitter", "X", "IA", "ChatGPT", "MidJourney"],
     cover: "images/wordcloud.jpeg",
     images: [
       "images/graph.jpeg"
@@ -214,7 +214,7 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
 - Application de ces filtres à un ensemble de données réelles sur automobile (GPS + capteurs inertiels) pour estimer la position du véhicule
 - Réglage des filtres
 - Comparaison des différentes stratégies de filtrage`,
-    tags: ["Matlab", "Python", "UKF", "EKF", "Grid filter", "state estimation", "linear regression"],
+    tags: ["MATLAB", "Python", "UKF", "EKF", "Grid filter", "State estimation", "Linear regression"],
     cover: "images/Figure_4.png",
     images: [
       "images/untitled.jpg"
@@ -263,7 +263,7 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
 - Prise de mesures et évaluation de différents capteurs haute tension
 - Évaluation des performances du générateur Van de Graaff (tension pic, durée de l'impulsion) en fonction de l'architecture choisie
 - Création d'un générateur multi-étages (~30kV atteint)`,
-    tags: ["haute tension", "van de graaff", "électronique", "électrique", "EE", "kV"],
+    tags: ["Haute tension", "Van de Graaff", "Électronique", "Électrique", "EE", "kV"],
     cover: "images/IMG_20241212_153222.jpg",
     images: [
       "images/IMG_20241202_112929.jpg"
@@ -293,7 +293,7 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
 
 **Résultats**
 - Faible impact de la vitesse sur la bande passante finale`,
-    tags: ["5GNR", "5G", "3GPP", "OFDM", "MATLAB", "simulink", "communication sans fil"],
+    tags: ["5GNR", "5G", "3GPP", "OFDM", "MATLAB", "Simulink", "Communication sans fil"],
     cover: "images/glasgowmap.png",
     images: [
       "images/constellationdiagram.png",
@@ -382,7 +382,7 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
 **Résultats**
 - Réalisation d'un réseau ML PyTorch modulable
 - Réglage du seuil de classification pour maximiser le recall/precision/F1`,
-    tags: ["Python", "PyTorch", "ML", "autoencodeur", "MNIST"],
+    tags: ["Python", "PyTorch", "ML", "Autoencodeur", "MNIST"],
     cover: "images/MNIST2.png",
     files: [
       { name: "files/report.pdf", path: "files/5LSH0_Assignment_2_Computer_Vision_AutoEncoders.pdf" }
@@ -408,7 +408,7 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
 **Résultats**
 - Réalisation d'un réseau ML PyTorch modulable
 - Classification MNIST fiable à 98.6%`,
-    tags: ["Python", "PyTorch", "ML", "classification", "MNIST"],
+    tags: ["Python", "PyTorch", "ML", "Classification", "MNIST"],
     cover: "images/training_high_score.png",
     files: [
       { name: "files/report.pdf", path: "files/report.pdf" }
@@ -427,7 +427,7 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
 - Conception d'un contrôleur PID pour contrôler un système flexible de deux moteurs (étude des pôles, analyse des lieux d'Evans...) et réglage des gains.
 - Conception d'un contrôleur à espace d'état pour un système instable et non-linéaire (boule magnétique en sustentation), avec conception d'un observateur d'état.
 - Validation sur banc d’essais en laboratoire`,
-    tags: ["contrôle", "automatique", "MATLAB"],
+    tags: ["Contrôle", "Automatique", "MATLAB"],
     cover: "images/control.jpeg",
     images: [
       "images/sisotool-basic-plant-GxH-OL.png"
@@ -451,7 +451,7 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
 - Simulation et conception de système RADAR en réseau multi-éléments
 - Traitement d'image stéréo pour obtenir une carte de profondeur
 - Utilisation de YOLO pour classifier les éléments d'une image`,
-    tags: ["Python", "OpenCV", "Yolo", "RADAR", "CV", "Vision par ordinateur", "ML", "MATLAB"],
+    tags: ["Python", "OpenCV", "YOLO", "RADAR", "CV", "Vision par ordinateur", "ML", "MATLAB"],
     cover: "images/ambiguity.png"
   },
 
@@ -466,7 +466,7 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
 - Développer une stratégie de contrôle collaborative pour un essaim composé de plusieurs robots
 - Simuler le système, vérifier la stabilité des lois de contrôle 
 - Evaluer l'influence de différents paramètres propres à la loi de contrôle sur la performance et la stabilité du système (gains, topologie de communication, nombre d'agents...)`,
-    tags: ["MATLAB", "Simulink", "contrôle"],
+    tags: ["MATLAB", "Simulink", "Contrôle"],
     cover: "images/sample_interface.png",
     files: [
       { name: "Project report", path: "files/ARS_1_report.pdf" }
@@ -502,7 +502,7 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
 - Communiquer et collaborer dans un environnement de laboratoire de recherche
 
 *Projet confidentiel: code, méthodes précises et résultats obtenus non disponibles*`,
-    tags: ["ROS2", "Python", "C++", "C#", "Unity", "VisionOS", "Polyspatial", "Ubuntu", "Git", "VSLAM", "contrôle", "robotique", "navigation", "UKF", "estimation d'état"],
+    tags: ["ROS2", "Python", "C++", "C#", "Unity", "VisionOS", "Polyspatial", "Ubuntu", "Git", "VSLAM", "Contrôle", "Robotique", "Navigation", "UKF", "Estimation d'état"],
     cover: "images/XR_HMI.jpeg",
     images: [
       "images/XR_HMI.jpeg"
@@ -558,7 +558,7 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
 - Exploiter de la documentation et de la littérature existante en fusion de données
 - Communiquer face à une audience, même sans préparation
 - Examiner et évaluer différentes modalités de fusion de données`,
-    tags: ["ROS", "Python", "UTAC", "LIDAR", "RGBD", "RTK", "EV", "Véhicule", "data fusion", "sensor fusion", "ML"],
+    tags: ["ROS", "Python", "UTAC", "LIDAR", "RGBD", "RTK", "EV", "Véhicule", "Data fusion", "Sensor fusion", "ML"],
     cover: "images/IMG_20220512_085512.jpg",
     images: [
       { src: "images/IMG_20220512_182507.jpg", caption: "Premier prix UTAC" }
