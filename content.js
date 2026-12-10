@@ -20,56 +20,56 @@ const SITE = {
 const PROJECTS = [
 
   {
-    title: "Implémentation boucle VSLAM",
-    subtitle: "Project universitaire - UTC - Master 2",
+    title: "Implémentation d'une boucle VSLAM",
+    subtitle: "Projet universitaire - UTC - Master 2",
     category: "Projet universitaire",
     date: "2025",
     role: "Projet universitaire",
     description: `Projet réalisé dans le cadre de l'UV ARS3 (Technologies et algorithmes pour les communications dans les systèmes de systèmes) en Master 2.
 
-Project consistant à réaliser via Python une boucle simple VSLAM basée en utilisant des marqueurs ORB. Le dataset utilisé provient d'une système de caméras monoculaire. Le fonctionnement de l'algorithme est évalué qualitativement puis les résultats sont comparés au mouvement réel.`,
+Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des marqueurs ORB. Le dataset utilisé provient d'un système de caméras monoculaire. Le fonctionnement de l'algorithme est évalué qualitativement puis les résultats sont comparés au mouvement réel.`,
     tags: ["Python", "ORB", "SIFT", "ML", "OpenCV", "Computer vision", "VSLAM", "SLAM", "RGB"]
   },
 
   {
-    title: "Atari 2600 emulator project",
+    title: "Projet d'émulateur Atari 2600",
     subtitle: "En cours",
     category: "Projet personnel",
     date: "2022-",
     info: {
-      "Github (courant)": "https://github.com/ProbablyEmma/A2600-emulator",
-      "Github (premier éssai)": "https://github.com/ProbablyEmma/MAiMed-Emulator--Cpp-A2600-6502-emu-"
+      "GitHub (courant)": "https://github.com/ProbablyEmma/A2600-emulator",
+      "GitHub (premier essai)": "https://github.com/ProbablyEmma/MAiMed-Emulator--Cpp-A2600-6502-emu-"
     },
-    description: `Developpement en C/C++ d'un émulator pour l'Atari 2600.
+    description: `Développement en C/C++ d'un émulateur pour l'Atari 2600.
 
 Projet actuellement en cours, j'y travaille quand j'en ai le temps.
 
-Premier essai en fevrier 2022. Deuxième essai fin été 2026, avec plus d'expérience en développement informatique. 
+Premier essai en février 2022. Deuxième essai à la fin de l'été 2026, avec plus d'expérience en développement informatique. 
 
 **En cours**:
 - Programmation et test des instructions du CPU MOS 6502
 - Programmation et test de l'émulation de la mémoire et de ses abstractions
 - Prise de décisions concernant l'architecture souhaitée de l'émulateur
 
-**A faire**
+**À faire**
 - Programmation et test de la puce TIA (audio + vidéo) 
 - Programmation et test du système de chargement des applications
-- Programmation et test de l'IO de la console et l'émulateur
+- Programmation et test de l'IO de la console et de l'émulateur
 - Programmation et test de l'application
-- Intégration des blocs`,
-    tags: ["C++", "6502", "Emulateur", "Atari", "Atari 2600", "MOS", "8 bit", "retro"],
+- Intégration des blocs logiciels`,
+    tags: ["C++", "6502", "Émulateur", "Atari", "Atari 2600", "MOS", "8 bit", "rétro"],
     cover: "images/Atari-2600-Wood-4Sw-Set.png"
   },
 
   {
-    title: "Etudiante Relais Santé",
+    title: "Étudiante Relais Santé",
     subtitle: "ERS UTC",
     category: "Projet personnel",
     date: "2025-2026",
     role: "ERS sur deux semestres",
-    description: `En tant qu'Etudiante Relais Santé à l'UTC, mes missions ont étés les suivantes:
+    description: `En tant qu'Étudiante Relais Santé à l'UTC, mes missions ont été les suivantes:
 - Gestion et réalisation de campagnes de communication sur la santé étudiante
-- Animations d'ateliers de sensibilisation à la santé étudiante
+- Animation d'ateliers de sensibilisation à la santé étudiante
 - Coordination avec les pôles santé de l'université afin d'aider les étudiants dans le besoin
 
 **Problématiques**:
@@ -81,7 +81,7 @@ Premier essai en fevrier 2022. Deuxième essai fin été 2026, avec plus d'expé
 - Sommeil
 - Stress
 - Sport
-- etc`,
+- etc.`,
     tags: ["Santé", "Communication", "Outreach", "Canva", "RDR", "ERS", "Santé mentale", "Santé physique"],
     cover: "images/LogoERS_rouge-sans-fond-1024x1022.png"
   },
@@ -90,16 +90,16 @@ Premier essai en fevrier 2022. Deuxième essai fin été 2026, avec plus d'expé
     title: "Communication scientifique en ligne",
     category: "Projet personnel",
     date: "2016-2020",
-    summary: "<Under construction>",
-    description: `Communication en ligne sur des sujets liés à l'informatique, l'aérospatial et l'architecture informatique.
+    summary: "En construction",
+    description: `Communication en ligne sur des sujets liés à l'informatique, l'aérospatiale et l'architecture informatique.
 
 Accumulation de ~18 millions de vues sur cette période.
 
-GITHUB PAGE REPO EN COURS DE CONSTRUCTION`
+DÉPÔT GITHUB PAGES EN COURS DE CONSTRUCTION`
   },
 
   {
-    title: "Etude bibliographique - capteurs de l'environnement",
+    title: "Étude bibliographique - capteurs de l'environnement",
     subtitle: "Projet étudiant",
     category: "Projet universitaire",
     date: "2022",
@@ -112,12 +112,12 @@ GITHUB PAGE REPO EN COURS DE CONSTRUCTION`
 - Prise de mesures sur instruments en conditions réelles
 - Rédaction d'un rapport complet sur nos résultats.
 
-Dans le cadre de ce projet, j'ai agis en tant que cheffe d'équipe: 
+Dans le cadre de ce projet, j'ai agi en tant que cheffe d'équipe: 
 - Division du projet en tâches/sous-projets 
 - Définition de groupes de travail
 - Coordination entre les différents groupes 
 
-Ce projet m'a ouverte mon stage de fin de DUT portant sur l'instrumentation d'un véhicule électrique.`,
+Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumentation d'un véhicule électrique.`,
     tags: ["capteurs", "métrologie", "RGBD", "LIDAR", "véhicule"],
     cover: "images/yoloML.jpeg",
     images: [
