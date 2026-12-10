@@ -12,7 +12,7 @@ const SITE = {
     { label: "GitHub", url: "https://github.com/ProbablyEmma" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/emma-boulesteix/" },
     { label: "Email", url: "emma.boulesteix.pro@gmail.com" },
-    { label: "CV (PDF)", url: "files/cv.pdf" }
+    { label: "CV (PDF)", url: "files/CV.pdf" }
   ],
   footer: "Built with plain HTML. Last updated 2026."
 };
