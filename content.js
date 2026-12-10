@@ -20,6 +20,355 @@ const SITE = {
 const PROJECTS = [
 
   {
+    title: "Conception d'un lanceur/catapulte de balles de ping-pong contrôlé par ordinateur",
+    subtitle: "Projet universitaire - DUT MP",
+    category: "Projet universitaire",
+    date: "2021",
+    role: "Projet étudiant, 2 étudiants",
+    description: `Projet réalisé dans le cadre de mon DUT MP à l'IUT d'Orsay.
+
+
+**Objectif**
+- Créer un système capable de lancer une balle de ping-pong
+- Contrôler ce lanceur à l'aide d'une carte arduino
+- Approcher le problème avec une solution technique différente des projets des années passées
+- Gérer un projet sur un semestre
+ 
+**Travaux réalisés**
+- Etude des besoins mécaniques du projet
+- Impression 3D des pièces du système
+- Dimensionnement d'un embrayage à force centrifuge
+- Contrôle de servo-moteurs à l'aide d'une carte arduino
+- Démonstration du prototype`,
+    tags: ["CAO", "CAD", "solidworks", "robotics", "arduino", "C", "3D", "mécanique"],
+    cover: "images/IMG_20210607_012835.jpg",
+    images: [
+      "images/Capture.PNG",
+      "images/embrayage.jpg"
+    ],
+    files: [
+      { name: "Poster", path: "files/Poster-PT-final.pdf" }
+    ]
+  },
+
+  {
+    title: "Contrôle-commande: stabilisation et contrôle de systèmes stables et instables",
+    subtitle: "Projet universitaire - TU/e",
+    category: "Projet universitaire",
+    date: "2024",
+    role: "Projet solo",
+    description: `Projet réalisé dans le cadre de l'UV 5ESD0 (contrôle/automatisme) durant mon semestre ERASMUS+ à TU/e Eindhoven.
+
+**Travaux réalisés**:
+- Conception de contrôleur PID pour contrôler un système flexible de deux moteurs (étude de pôles, analyse des lieux d'Evans...) et réglage des gains.
+- Conception d'un contrôleur à espace d'état pour un système instable et non-linéaire (boule magnétique en sustentation), avec conception d'un observateur d'état.
+- Validation sur banc d’essais en laboratoire`,
+    tags: ["contrôle", "automatique", "MATLAB"],
+    cover: "images/control.jpeg",
+    images: [
+      "images/sisotool-basic-plant-GxH-OL.png"
+    ]
+  },
+
+  {
+    title: "Analyse matériaux - étude et sélection de matériaux pour un taxi volant (JO2024)",
+    subtitle: "Projet universitaire",
+    category: "Projet universitaire",
+    date: "2023",
+    role: "Projet universitaire, 5 étudiants",
+    description: `Projet universitaire réalisé dans le cadre de l'UV MQ17 (résistance des matériaux) en 2023.
+
+**Enjeux**:
+- Projet centré autour du projet de taxi volant Volocity en conception pour les JO 2024
+- Réalisation d'une étude concernant les différents composants critiques du taxi volant (chassis, hélices, etc)
+- Choix motivé de matériaux pour chaque composant en fonction de besoins techniques, commerciaux et environnementaux`,
+    tags: ["RDM", "matériaux", "analyse"],
+    cover: "images/volocity.jpeg"
+  },
+
+  {
+    title: "Analyse de sentiment en ligne face aux IAs génératives - Data science",
+    subtitle: "Projet universitaire - UTC",
+    category: "Projet universitaire",
+    date: "2023",
+    role: "Projet de groupe, 4 étudiants",
+    description: `Projet réalisé dans le cadre de l'UV IC05 (Analyse critique des données numériques) en 2023.
+
+**Enjeux**
+- Quel sont les sentiments du public face aux nouvelles technologies d'IA génératives (ChaGPT, MidJourney)?
+- Comment collecter et traiter *éthiquement* des données issues du net de manière fiable et avec le minimum de biais?
+
+**Travaux réalisés**
+- Création d'un scrappeur Web pour Twitter/X
+- Collecte d'un grand nombre de posts discutant de l'IA 
+- Traitement de données collectées: suppression de faux positifs, extraction de mots-clés
+- Etude des mots clés et sentiments extraits
+- Etudes des sujets de discussions liés à l'IA`,
+    tags: ["R", "Python", "data science", "Twitter", "X", "IA", "ChatGPT", "MidJourney"],
+    cover: "images/wordcloud.jpeg",
+    images: [
+      "images/graph.jpeg"
+    ],
+    files: [
+      { name: "Rapport", path: "files/Rapport-IC05-A23-ChatGPT-IA.pdf" }
+    ]
+  },
+
+  {
+    title: "Création et réglage de filtres d’estimation d'état (UKF + EKF + grid) sur données automobiles/GPS",
+    subtitle: "Projet universitaire - UTC - Master 2",
+    category: "Projet universitaire",
+    date: "2025",
+    role: "Projet solo",
+    description: `Projet réalisé dans le cadre de l'UV ARS4 (Estimation d'état pour navigation autonome) dans le cadre de mon master 2.
+
+**Travaux réalisés:**
+- Conception sous MATLAB de différents types de systèmes d'éstimation d'état (grid filter, UKF, EKF) 
+- Application de ces filtres à un ensemble de données réelles sur automobile (GPS + capteurs inertiels) pour estimer la position du véhicule
+- Réglage des filtres
+- Comparaison des différentes stratégies de filtrage`,
+    tags: ["Matlab", "Python", "UKF", "EKF", "Grid filter", "state estimation", "linear regression"],
+    cover: "images/Figure_4.png",
+    images: [
+      "images/untitled.jpg"
+    ]
+  },
+
+  {
+    title: "Vision par ordinateur et traitement de données RADAR - projets variés",
+    subtitle: "Projet universitaire - TU/e",
+    category: "Projet universitaire",
+    date: "2024",
+    role: "Projets solo",
+    description: `Projets réalisés dans le cadre de l'UV 5XSJ0 (vision sur automobile et radar) dans le cadre de mon semestre ERASMUS+ à TU/e Eindhoven.
+
+**Missions réalisées**
+- Bilan de liaison sur RADAR
+- Calcul de fonction d’ambiguïté sur RADAR
+- Simulation et conception de systèmes RADAR (type d'antenne, puissance, fréquence, etc)
+- Evaluation et simulation de différentes formes d'onde sur RADAR
+- Calcul de profil distance-vitesse sur RADAR
+- Simulation et conception de système RADAR en réseau multi-élements
+- Traitement d'image stéréo pour obtenir une carte de profondeur
+- Utilisation de YOLO pour classifier les élements d'une image`,
+    tags: ["Python", "OpenCV", "Yolo", "RADAR", "CV", "Vision par ordinateur", "ML", "MATLAB"]
+  },
+
+  {
+    title: "Projet \"chaud-froid\": détection de balises BLE dissimulées à l'aide d'un smartphone",
+    subtitle: "Projet universitaire - UTC",
+    category: "Projet universitaire",
+    date: "2023",
+    role: "Projet de groupe, 2 étudiants",
+    description: `Projet réalisé dans le cadre de l'UV MI12 (systèmes embarqués) en 2023.
+
+**Enjeux**:
+- Trouver une balise Bluetooth Low Energy (BLE) dissimulée auparavant à l'aide d'un smartphone
+
+**Travaux réalisés**
+- Création d'une application iOS
+- Utilisation de la loi de Friis pour éstimer la distance smartphone-balise
+- Utilisation de marqueurs + ML pour positionner l'utilisateur dans une pièce
+- Utilisation de la bi/trilatération pour éstimer la position de la balise
+- Création de diagrammes AADL,, analyse WCET
+
+**Résultats**
+- Détection de la balise BLE dissimulée`,
+    cover: "images/Screenshot_10-12-2026_152338_.jpeg",
+    images: [
+      "images/Screenshot_10-12-2026_15233_.jpeg"
+    ],
+    files: [
+      { name: "Rapport", path: "files/Rapport-MI12-1.pdf" }
+    ]
+  },
+
+  {
+    title: "Electronique haute tension - générateur Van der Graff",
+    subtitle: "Projet universitaire - TU/e - Master",
+    category: "Projet universitaire",
+    date: "2024",
+    role: "Projet de groupe, 2 étudiants",
+    description: `Projet réalisé dans le cadre de l'UV 5LSH0 (électronique/technologie haute tension) en semestre ERASMUS
+
+**Travaux réalisés**:
+- Création d'un générateur Van de Graff (>10kV)
+- Prise de mesure et évaluation de différents capteurs haute tension
+- Évaluation des performances du générateur Van de Graff (tension pic, durée de l'impulsion) en fonction de l'architecture choisie
+- Création d'un générateur multi-étages (~30kV atteint)`,
+    tags: ["haute tension", "van de graff", "électronique", "électrique", "EE", "kV"],
+    cover: "images/IMG_20241212_153222.jpg",
+    images: [
+      "images/IMG_20241202_112929.jpg"
+    ]
+  },
+
+  {
+    title: "Simulation de réseau 5G/WIFI: impact de la vitesse de l’équipement utilisateur sur les débits 5G.",
+    subtitle: "Projet universitaire - TU/e - Master",
+    category: "Projet universitaire",
+    date: "2024",
+    role: "Projet de groupe, 3 participants",
+    info: {
+      "Github (ma partie)": "https://github.com/ProbablyEmma/5G-simulation-matlab-wireless"
+    },
+    description: `Projet réalisé dans le cadre de l'UV 5LPA0 (communication sans fils) dans le cadre de mon semestre ERASMUS+
+
+**Enjeux:**
+- Évaluation de l'impact de la vitesse d'un utilisateur sur le débit réel dans un réseau 5G/Wifi
+- Évaluation de l'impact de la topologie du réseau ou du type de matériel (TX) sur le débit réel
+
+**Travaux**
+- Simulation d'un réseau 5G sous MATLAB
+- Définition d'un scénario utilisateur (trajectoire au travers du réseau)
+- Evaluation des performances du réseau au long de la trajectoire (SNR, PDR, déphasage OFDM, etc)
+- Evaluation des performances obtenues à différentes vitesses et comparaison avec le cas statique
+
+**Résultats**
+- Faible impact de la vitesse sur la bande passante finale`,
+    tags: ["5GNR", "5G", "3GPP", "OFDM", "MATLAB", "simulink", "communication sans fils"],
+    cover: "images/glasgowmap.png",
+    images: [
+      "images/constellationdiagram.png",
+      "images/directivitypattern.png",
+      "images/sinr_map_plus_antenna_trajectory.png"
+    ],
+    files: [
+      { name: "files/Wireless_Communications_Poster.pdf", path: "files/Wireless_Communications_Poster.pdf" }
+    ]
+  },
+
+  {
+    title: "Développement d’un réseau de tags communicants à grande échelle",
+    subtitle: "Projet universitaire - TU/e - Master",
+    category: "Projet universitaire",
+    date: "2024",
+    role: "Projet de groupe, 4 personnes",
+    info: {
+      "GitHub": "https://github.com/Visne/5LIC0"
+    },
+    description: `Projet réalisé dans le cadre de l'UV 5LIC0 (systèmes embarqués en réseau) à TU/e
+
+**Enjeux**:
+- Réaliser un réseau de tags communicants pour grande surface
+- Concevoir les tags communicants pour permettre aux clients de scanner des produits et placer des commandes
+- Concevoir une architecture réseau fiable, avec une latence et un throughput maximum
+- Simuler le réseau en période de pointe
+
+**Résultats**
+- Conception et simulation du réseau à l'aide du framework Contiki/Cooja, en language C
+- Développements de modules CoAp, 6Tisch, IEEE802.15, CANBUS 
+- Évaluation de la bande passante, de la latence et de la fiabilité du réseau à différentes échelles et niveaux de traffic`,
+    tags: ["Cooja", "Contiki", "C", "Réseau", "Networking", "Embedded", "6TiSCH", "CoAP", "CANBUS", "IEEE802.15"],
+    cover: "images/network-diagram-of-shelf.png",
+    images: [
+      "images/network-diagram_multihop.png"
+    ],
+    files: [
+      { name: "Rapport", path: "files/5ILC0_Report_Group_3.pdf" }
+    ]
+  },
+
+  {
+    title: "Filtrage de données 3D - ROS",
+    subtitle: "Projet universitaire - TU/e - Master",
+    category: "Projet universitaire",
+    date: "2024",
+    role: "Projet solo",
+    info: {
+      "Github": "https://github.com/ProbablyEmma/ROS_pointcloud_filter"
+    },
+    description: `Projet universitaire réalisé dans le cadre de l'UV 5LSH0 (machine learning) à TU/e Eindhoven. 
+
+**Enjeux:**
+- Filtrage et nettoyage d'un dataset 3D obtenu par caméra 3D
+
+**Résultats**
+- Réalisation d'une chaine de traitement de données 3D utilisant ROS
+- Techniques de classification statistiques et RANSAC
+- Nettoyage du nuage de points final`,
+    tags: ["Python", "Pytorch", "ROS", "3D", "OpenCV", "Open3D", "Numpy"],
+    cover: "images/canvas.png",
+    files: [
+      { name: "files/report.pdf", path: "files/5LSH0_Assignment_3_Computer_Vision_3D_Point_Cloud_Filtering.pdf" }
+    ]
+  },
+
+  {
+    title: "Apprentissage automatique appliqué avec PyTorch - détection d'images corrompues et reconstruction via autoencodeur",
+    subtitle: "Projet universitaire - TU/e - Master",
+    category: "Projet universitaire",
+    date: "2024",
+    role: "Projet solo",
+    info: {
+      "Github": "https://github.com/ProbablyEmma/MNIST-autoencoder"
+    },
+    description: `Projet universitaire réalisé dans le cadre de l'UV 5LSH0 (machine learning) à TU/e Eindhoven. 
+
+  **Enjeux:**
+- Réalisation d'un autoencodeur (linéaire et/ou convolutionnel) pour la reconstruction d'élements MNIST via Pytorch
+-  Évaluation de l'impact de différentes fonctions de perte sur la performance en reconstruction
+ - Évaluation de l'impact de l’architecture du réseau (nombre de couches, dimension des couches, CNN vs linéaire) sur les performances de classification
+- Évaluation de l'influence du niveau de bruit sur les performances en reconstruction 
+- Réglage du seuil permettant de classifier une image comme corrompue
+
+  **Résultats**
+- Réalisation d'un réseau ML Pytorch modulable
+- Réglage du seuil de classification pour maximiser le recall/precision/F1
+
+  -`,
+    tags: ["Python", "Pytorch", "ML", "autoencodeur", "MNIST"],
+    cover: "images/MNIST2.png",
+    files: [
+      { name: "files/report.pdf", path: "files/5LSH0_Assignment_2_Computer_Vision_AutoEncoders.pdf" }
+    ]
+  },
+
+  {
+    title: "Apprentissage automatique appliqué avec PyTorch - classification MNIST",
+    subtitle: "Projet universitaire - TU/e - Master",
+    category: "Projet universitaire",
+    date: "2024",
+    role: "Projet solo",
+    info: {
+      "Github": "https://github.com/ProbablyEmma/NN-fundamentals-MNIST-detection"
+    },
+    description: `Projet universitaire réalisé dans le cadre de l'UV 5LSH0 (machine learning) à TU/e Eindhoven. 
+
+**Enjeux:**
+- Réalisation d'un modèle de classification de numéros écrits (dataset MNIST) via Numpy et via Pytorch
+- Évaluation de l'impact des paramètres du réseau sur les performance de classification
+- Évaluation de l'impact de l’architecture du réseau (nombre de couches, dimension des couches, CNN vs linéaire) sur les performances de classification
+
+**Résultats**
+- Réalisation d'un réseau ML pytorch modulable
+- Classification MNIST fiable à 98.6%`,
+    tags: ["Python", "Pytorch", "ML", "classification", "MNIST"],
+    cover: "images/training_high_score.png",
+    files: [
+      { name: "files/report.pdf", path: "files/report.pdf" }
+    ]
+  },
+
+  {
+    title: "Contrôle par consensus de formations multi-robots",
+    subtitle: "Projet universitaire - UTC - Master 2",
+    category: "Projet universitaire",
+    date: "2025",
+    role: "Groupe de 3 étudiants",
+    summary: "Projet réalisé dans le cadre d'un cours portant sur les stratégies de contrôle avancés.",
+    description: `**Enjeux principaux**
+- Développer une stratégie de contrôle collaborative pour un essaim composé de plusieurs robots
+- Simuler le système, vérifier la stabilité des lois de contrôle 
+- Evaluer l'influence de différents paramètres propres à la loi de contrôle sur la performance et la stabilité du système (gains, topologie de communication, nombre d'agents...)`,
+    tags: ["MATLAB", "Simulink", "contrôle"],
+    cover: "images/sample_interface.png",
+    files: [
+      { name: "Project report", path: "files/ARS_1_report.pdf" }
+    ]
+  },
+
+  {
     title: "STAGE -- Navigation autonome et interaction avec un robot terrestre via le milieu de la réalité mixte",
     subtitle: "Heudiasyc -- CNRS/UTC UMR 7253",
     category: "Pro",
@@ -27,7 +376,10 @@ const PROJECTS = [
     role: "Project réalisé en solo",
     featured: true,
     summary: "Projet de fin d'études: conception d'un prototype d'interaction homme-machine/homme-robot utilisant la réalité mixte.",
-    description: `Final-year software engineering module, graded 82%.
+    info: {
+      "Superviseur": "Jossue Carino Escobar"
+    },
+    description: `**NOTE**: article  de journal/conférence en cours de réalisation
 
 **Travaux réalisés**
 - Conception et implémentation en autonomie d’un estimateur d’état 6DoF par fusion de capteurs (suivi optique, IMU, vitesse) à haute précision; développement et intégration de lois de commande et de la boucle de navigation
@@ -45,7 +397,11 @@ const PROJECTS = [
 - Communiquer et collaborer dans un environnement de laboratoire de recherche
 
 *Projet confidentiel: code, méthodes précises et résultats obtenus non disponibles*`,
-    tags: ["ROS2", "Python", "C++", "C#", "Unity", "VisionOS", "Polyspatial", "Ubuntu", "Git", "VSLAM", "contrôle", "robotique", "navigation", "UKF", "estimation d'état"]
+    tags: ["ROS2", "Python", "C++", "C#", "Unity", "VisionOS", "Polyspatial", "Ubuntu", "Git", "VSLAM", "contrôle", "robotique", "navigation", "UKF", "estimation d'état"],
+    cover: "images/XR_HMI.jpeg",
+    images: [
+      "images/XR_HMI.jpeg"
+    ]
   },
 
   {
@@ -65,8 +421,14 @@ const PROJECTS = [
 - La vie au sein d'un bureau d'études
 - Coordonner avec une équipe technique dans la conception de modules de calcul
 - Exploiter des documentations existantes pour informer la création de modules de calcul
-- La prise de mesure en conditions réelles`,
-    tags: ["Python", "VBA", "BTP", "Acoustique", "Vibration", "Mesures"]
+- La prise de mesure en conditions réelles
+
+**NOTE**: rapport confidentiel`,
+    tags: ["Python", "VBA", "BTP", "Acoustique", "Vibration", "Mesures"],
+    cover: "images/sketchup.jpeg",
+    images: [
+      "images/mesures.jpeg"
+    ]
   },
 
   {
@@ -77,6 +439,9 @@ const PROJECTS = [
     role: "Projet en solo",
     featured: true,
     summary: "Projet de fin de DUT (3 mois, bac+2) réalisé autour d'une plateforme automobile de l'université (Renault Twizy)",
+    info: {
+      "Superviseur": "Sergio Rodriguez"
+    },
     description: `**Mes mission**
 - Réaliser une étude des capteurs existants sur la plateforme automobile en verifiant les résultats du projet étudiant précurseur à ce projet
 - Développer differences chaines de perception de l'environment via la fusion de données multi-capteurs (RGBD/LIDAR) via le framework ROS
@@ -92,6 +457,9 @@ const PROJECTS = [
     cover: "images/IMG_20220512_085512.jpg",
     images: [
       { src: "images/IMG_20220512_182507.jpg", caption: "Premier prix UTAC" }
+    ],
+    files: [
+      { name: "Rapport", path: "files/Rapport-de-Stage-FINAL.pdf" }
     ]
   }
 
