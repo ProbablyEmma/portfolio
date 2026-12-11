@@ -87,7 +87,7 @@ const PROJECTS = [
     cover: "images/sketchup.jpeg",
     coverCaption: "Modélisation d'un bâtiment sous Sketchup",
     images: [
-      "images/mesures.jpeg"
+      { src: "images/mesures.jpeg", caption: "Prise de mesure de niveau de bruit sur site" }
     ]
   },
 
@@ -275,9 +275,9 @@ Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des 
 - Évaluation de la bande passante, de la latence et de la fiabilité du réseau à différentes échelles et niveaux de trafic`,
     tags: ["Cooja", "Contiki", "Contiki NG", "C", "Réseau", "Networking", "Embedded", "6TiSCH", "CoAP", "CANBUS", "IEEE802.15"],
     cover: "images/network-diagram-of-shelf.png",
-    coverCaption: "Diagramme réseau étendu du réseau choisi",
+    coverCaption: "Diagramme réseau simplifié du réseau choisi",
     images: [
-      { src: "images/network-diagram_multihop.png", caption: "Diagramme de l'architecture choisie" }
+      { src: "images/network-diagram_multihop.png", caption: "Diagramme étendu de l'architecture choisie" }
     ],
     files: [
       { name: "Rapport", path: "files/5LIC0_Report_Group_3.pdf" }
