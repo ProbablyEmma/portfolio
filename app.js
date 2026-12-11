@@ -7,7 +7,7 @@
   const MAIN = "fr", ALT = "en";
   const T_ = {
     fr: {
-      all: "Tout", search: "Rechercher un projet ou un tag", searchLabel: "Rechercher des projets",
+      contact: "Contact", all: "Tout", search: "Rechercher un projet ou un tag", searchLabel: "Rechercher des projets",
       sortLabel: "Trier les projets", filterLabel: "Filtrer par catégorie", linksLabel: "Liens du profil",
       sort: { featured: "Mis en avant d'abord", newest: "Plus récents", oldest: "Plus anciens", az: "De A à Z" },
       one: "projet", many: "projets", featured: "Mis en avant", links: "Liens", files: "Fichiers",
@@ -17,7 +17,7 @@
       less: "Masquer les projets secondaires", showImg: (n) => "Afficher l'image " + n, langLabel: "Langue"
     },
     en: {
-      all: "All", search: "Search projects or tags", searchLabel: "Search projects",
+      contact: "Contact", all: "All", search: "Search projects or tags", searchLabel: "Search projects",
       sortLabel: "Sort projects", filterLabel: "Filter by category", linksLabel: "Profile links",
       sort: { featured: "Featured first", newest: "Newest", oldest: "Oldest", az: "A to Z" },
       one: "project", many: "projects", featured: "Featured", links: "Links", files: "Files",
@@ -103,7 +103,8 @@
       const cover = p.cover || (images[0] && images[0].src) || "";
       // The cover is also the first picture when the project is opened
       const dup = images.find((im) => im.src === cover);
-      const gallery = (cover ? [{ src: cover, caption: dup ? dup.caption || "" : "" }] : []).concat(images.filter((im) => im.src !== cover));
+      // Caption of the cover: "coverCaption" if given, else the caption of the same image listed in "images"
+      const gallery = (cover ? [{ src: cover, caption: p.coverCaption || (dup ? dup.caption || "" : "") }] : []).concat(images.filter((im) => im.src !== cover));
       let id = p.id || slug(p.title) || "project-" + i;
       if (seen[id]) id += "-" + (++seen[id]); else seen[id] = 1;
       return Object.assign({}, p, { id, cover, gallery });
@@ -129,6 +130,25 @@
   const cur = () => DATA[lang];
   const revealing = () => state.showHidden || !!state.q.trim();
 
+  /* ---------- contact dropdown (SITE.contact) ---------- */
+  function contactHref(c) {
+    if (c.url) return safeUrl(c.url);
+    const v = String(c.value || "").trim();
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "mailto:" + v;
+    if (/^\+?[\d\s().-]{6,}$/.test(v)) return "tel:" + v.replace(/[^\d+]/g, "");
+    return "";
+  }
+  function contactHTML(s) {
+    const items = (s.contact || []).filter((c) => c && c.value);
+    if (!items.length) return "";
+    return '<details class="contact" id="contact"><summary>' + esc(T().contact) + '</summary><dl class="contact-menu">' +
+      items.map((c) => {
+        const h = contactHref(c);
+        return (c.label ? "<dt>" + esc(c.label) + "</dt>" : "") + "<dd>" +
+          (h ? '<a href="' + esc(h) + '"' + (/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(c.value) + "</a>" : esc(c.value)) + "</dd>";
+      }).join("") + "</dl></details>";
+  }
+
   /* ---------- header, footer, interface text ---------- */
   function applyUI() {
     const s = cur().site, t = T();
@@ -140,7 +160,7 @@
     if (s.photo) { ph.onerror = () => { ph.hidden = true; }; ph.src = s.photo; ph.alt = s.name; ph.hidden = false; } else ph.hidden = true;
     $("#links").setAttribute("aria-label", t.linksLabel);
     $("#links").innerHTML = (s.links || []).filter((l) => l.url).map((l) =>
-      '<a href="' + esc(safeUrl(l.url)) + '"' + (/^(https?:)/.test(l.url) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(l.label) + "</a>").join("");
+      '<a href="' + esc(safeUrl(l.url)) + '"' + (/^(https?:)/.test(l.url) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(l.label) + "</a>").join("") + contactHTML(s);
     $("#foot").textContent = s.footer || "";
     $("#search").placeholder = t.search;
     document.querySelector('label[for="search"]').textContent = t.searchLabel;
@@ -159,6 +179,12 @@
     if (p.cover) return '<img src="' + esc(p.cover) + '" alt="" loading="lazy">';
     return '<div class="ph" style="--h:' + hue(p.category || p.title) + '"><span>' + esc(initial(p.title)) + "</span></div>";
   }
+
+  // Card colour of a category, from SITE.categoryColors (e.g. { "Projet personnel": "#fde4ec" })
+  const catColor = (c) => {
+    const v = ((cur().site.categoryColors) || {})[c];
+    return v && /^[#\w(),.% -]+$/.test(v) ? v : "";
+  };
 
   const pool = () => cur().projects.filter((p) => revealing() || !p.hidden);
 
@@ -194,7 +220,8 @@
     const list = visible();
     $("#grid").innerHTML = list.map((p) => {
       const b = blurb(p);
-      return '<a class="card' + (p.hidden ? " is-extra" : "") + '" href="#' + esc(p.id) + '">' +
+      const bg = catColor(p.category);
+      return '<a class="card' + (p.hidden ? " is-extra" : "") + '" href="#' + esc(p.id) + '"' + (bg ? ' style="--card-bg:' + esc(bg) + '"' : "") + ">" +
         '<div class="cover">' + coverHTML(p) + (p.featured ? '<span class="badge">' + esc(t.featured) + "</span>" : "") + "</div>" +
         '<div class="card-body">' +
           '<div class="card-meta"><span class="cat">' + esc(p.category) + "</span><span>" + esc(fmtDate(p.date)) + "</span></div>" +
@@ -306,6 +333,13 @@
     applyUI(); render();
   }
   $("#lang").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setLang(b.dataset.lang); });
+
+  // Close the contact dropdown on outside click or Escape
+  document.addEventListener("click", (e) => { const d = $("#contact"); if (d && d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener("keydown", (e) => {
+    const d = $("#contact");
+    if (e.key === "Escape" && d && d.open) { d.open = false; d.querySelector("summary").focus(); }
+  });
 
   /* ---------- start ---------- */
   $("#lang").hidden = !hasAlt;

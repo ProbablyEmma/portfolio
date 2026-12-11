@@ -16,21 +16,26 @@ Je suis actuellement en recherche d'emploi, pour un poste centré sur la robotiq
     { label: "Email", url: "mailto:emma.boulesteix.pro@gmail.com" },
     { label: "CV (PDF)", url: "files/CV.pdf" }
   ],
-  footer: "Dernière mise à jour le 10/12/2026."
+  footer: "Dernière mise à jour le 10/12/2026.",
+  categoryColors: {
+    "Projet personnel": "#fbe5f7",
+    "Pro": "#dcf5f9"
+  }
 };
 
 const PROJECTS = [
 
   {
-    title: "STAGE -- Navigation autonome et interaction avec un robot terrestre via la réalité mixte",
-    subtitle: "Heudiasyc -- CNRS/UTC UMR 7253",
+    title: "STAGE - Navigation autonome et interaction avec un robot terrestre via la réalité mixte",
+    subtitle: "Heudiasyc - CNRS/UTC UMR 7253",
     category: "Pro",
     date: "02/2026 - 08/2026",
     role: "Projet réalisé en solo",
     featured: true,
     summary: "Projet de fin d'études: conception d'un prototype d'interaction homme-machine/homme-robot utilisant la réalité mixte.",
     info: {
-      "Superviseur": "Jossue Carino Escobar"
+      "Superviseur 1": "Jossue Carino Escobar",
+      "Superviseur 2": "Indira Thouvenin"
     },
     description: `**NOTE**: article de journal/conférence en cours de réalisation
 
@@ -50,15 +55,16 @@ const PROJECTS = [
 - Communiquer et collaborer dans un environnement de laboratoire de recherche
 
 *Projet confidentiel: code, méthodes précises et résultats obtenus non disponibles*`,
-    tags: ["ROS2", "Python", "C++", "C#", "Unity", "VisionOS", "Polyspatial", "Ubuntu", "Git", "VSLAM", "Contrôle", "Robotique", "Navigation", "UKF", "Estimation d'état"],
+    tags: ["ROS2", "Python", "C++", "C#", "Unity", "VisionOS", "Polyspatial", "Ubuntu", "Git", "VSLAM", "Camera", "LIDAR", "IMU", "Thymio", "Contrôle", "Robotique", "Navigation", "UKF", "Estimation d'état"],
     cover: "images/XR_HMI.jpeg",
+    coverCaption: "Mise en relation de la XR avec la robotique via la démo IHM",
     images: [
       "images/XR_HMI.jpeg"
     ]
   },
 
   {
-    title: "STAGE -- Développement d’un outil de calcul de prédimensionnement vibratoire",
+    title: "STAGE - Développement d’un outil de calcul de prédimensionnement vibratoire",
     subtitle: "LASA Paris",
     category: "Pro",
     date: "02/2024 - 08/2024",
@@ -79,13 +85,14 @@ const PROJECTS = [
 **NOTE**: rapport confidentiel`,
     tags: ["Python", "VBA", "BTP", "Acoustique", "Vibration", "Mesures"],
     cover: "images/sketchup.jpeg",
+    coverCaption: "Modélisation d'un bâtiment sous Sketchup",
     images: [
       "images/mesures.jpeg"
     ]
   },
 
   {
-    title: "STAGE -- Instrumentation et développement d’un système multi-capteurs de perception de l’environnement sur véhicule électrique",
+    title: "STAGE - Instrumentation et développement d’un système multi-capteurs de perception de l’environnement sur véhicule électrique",
     subtitle: "Laboratoire pédagogique d’instrumentation de l’IUT d’Orsay",
     category: "Pro",
     date: "04/2022-07/2022",
@@ -108,8 +115,9 @@ const PROJECTS = [
 - Examiner et évaluer différentes modalités de fusion de données`,
     tags: ["ROS", "Python", "UTAC", "LIDAR", "RGBD", "RTK", "EV", "Véhicule", "Data fusion", "Sensor fusion", "ML"],
     cover: "images/IMG_20220512_085512.jpg",
+    coverCaption: "Renault Twizy utilisée comme banc d'éssai, lors du concours UTAC",
     images: [
-      { src: "images/IMG_20220512_182507.jpg", caption: "Premier prix UTAC" }
+      { src: "images/IMG_20220512_182507.jpg", caption: "Premier prix UTAC remporté" }
     ],
     files: [
       { name: "Rapport", path: "files/Rapport-de-Stage-FINAL.pdf" }
@@ -126,11 +134,17 @@ const PROJECTS = [
     description: `**Enjeux principaux**
 - Développer une stratégie de contrôle collaborative pour un essaim composé de plusieurs robots
 - Simuler le système, vérifier la stabilité des lois de contrôle 
-- Evaluer l'influence de différents paramètres propres à la loi de contrôle sur la performance et la stabilité du système (gains, topologie de communication, nombre d'agents...)`,
+- Évaluer l'influence de différents paramètres propres à la loi de contrôle sur la performance et la stabilité du système (gains, topologie de communication, nombre d'agents...)
+
+**Rôle au sein du groupe**
+- Développer un logiciel de simulation (MATLAB) implémentant la loi de contrôle choisie en groupe
+- Effectuer les tests souhaités
+- Rédiger le rapport complet`,
     tags: ["MATLAB", "Simulink", "Contrôle"],
     cover: "images/sample_interface.png",
+    coverCaption: "Interface logicielle développée pour le projet",
     files: [
-      { name: "Project report", path: "files/ARS_1_report.pdf" }
+      { name: "Rapport", path: "files/ARS_1_report.pdf" }
     ]
   },
 
@@ -146,9 +160,10 @@ const PROJECTS = [
 - Conception sous MATLAB de différents types de systèmes d'estimation d'état (grid filter, UKF, EKF) 
 - Application de ces filtres à un ensemble de données réelles sur automobile (GPS + capteurs inertiels) pour estimer la position du véhicule
 - Réglage des filtres
-- Comparaison des différentes stratégies de filtrage`,
+- Comparaison des différentes stratégies de filtrage en termes de performances et de robustesse`,
     tags: ["MATLAB", "Python", "UKF", "EKF", "Grid filter", "State estimation", "Linear regression"],
     cover: "images/Figure_4.png",
+    coverCaption: "Evolution de l’estimation de position générée par les filtres UKF et EKF par rapport à la trajectoire réelle",
     images: [
       "images/untitled.jpg"
     ]
@@ -159,7 +174,7 @@ const PROJECTS = [
     subtitle: "Projet universitaire - UTC - Master 2",
     category: "Projet universitaire",
     date: "2025",
-    role: "Projet universitaire",
+    role: "Projet solo",
     description: `Projet réalisé dans le cadre de l'UV ARS3 (Technologies et algorithmes pour les communications dans les systèmes de systèmes) en Master 2.
 
 Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des marqueurs ORB. Le dataset utilisé provient d'un système de caméras monoculaire. Le fonctionnement de l'algorithme est évalué qualitativement puis les résultats sont comparés au mouvement réel.`,
@@ -178,11 +193,18 @@ Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des 
 - Création d'un générateur Van de Graaff (>10kV)
 - Prise de mesures et évaluation de différents capteurs haute tension
 - Évaluation des performances du générateur Van de Graaff (tension pic, durée de l'impulsion) en fonction de l'architecture choisie
-- Création d'un générateur multi-étages (~30kV atteint)`,
+- Création d'un générateur multi-étages (~30kV atteint)
+
+**Mon rôle**
+- Calculer les performances théoriques du générateur
+- Construire en groupe le générateur à l'aide des blocs mis à disposition par le laboratoire
+- Effectuer avec ma co-équipière les tests sur le générateur final
+- Co-rédiger les rapports expérimentaux après exploitation des résultats`,
     tags: ["Haute tension", "Van de Graaff", "Électronique", "Électrique", "EE", "kV"],
     cover: "images/IMG_20241212_153222.jpg",
+    coverCaption: "Générateur Van de Graff construit",
     images: [
-      "images/IMG_20241202_112929.jpg"
+      { src: "images/IMG_20241202_112929.jpg", caption: "Exemple de mesure effectuée en laboratoire" }
     ]
   },
 
@@ -201,23 +223,25 @@ Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des 
 - Évaluation de l'impact de la vitesse d'un utilisateur sur le débit réel dans un réseau 5G/Wi-Fi
 - Évaluation de l'impact de la topologie du réseau ou du type de matériel (TX) sur le débit réel
 
-**Travaux**
-- Simulation d'un réseau 5G sous MATLAB
+**Mon rôle**
+- Création d'un logiciel de simulation de réseau 5G via les normes existantes (5G NR, 3GPP)
+- Simulation d'un réseau 5G sous MATLAB 
 - Définition d'un scénario utilisateur (trajectoire au travers du réseau)
 - Évaluation des performances du réseau le long de la trajectoire (SNR, PDR, déphasage OFDM, etc.)
 - Évaluation des performances obtenues à différentes vitesses et comparaison avec le cas statique
 
 **Résultats**
-- Faible impact de la vitesse sur la bande passante finale`,
+- Faible impact de la vitesse sur la bande passante finale constaté`,
     tags: ["5GNR", "5G", "3GPP", "OFDM", "MATLAB", "Simulink", "Communication sans fil"],
     cover: "images/glasgowmap.png",
+    coverCaption: "Carte SINR du réseau 5G simulé",
     images: [
-      "images/constellationdiagram.png",
-      "images/directivitypattern.png",
-      "images/sinr_map_plus_antenna_trajectory.png"
+      { src: "images/constellationdiagram.png", caption: "Constellation OFDM" },
+      { src: "images/directivitypattern.png", caption: "Directivité d'antenne 5G" },
+      { src: "images/sinr_map_plus_antenna_trajectory.png", caption: "Carte SINR du réseau simulé, avec interface" }
     ],
     files: [
-      { name: "files/Wireless_Communications_Poster.pdf", path: "files/Wireless_Communications_Poster.pdf" }
+      { name: "Rapport", path: "files/Wireless_Communications_Poster.pdf" }
     ]
   },
 
@@ -238,14 +262,22 @@ Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des 
 - Concevoir une architecture réseau fiable, avec une latence minimale et un débit maximal
 - Simuler le réseau en période de pointe
 
+**Mon rôle**
+
+- Implémenter un client/serveur CoAP sous ContikiNG
+- Intégrer le module CoAP au reste du stack réseau
+- Concevoir et effectuer des campagnes de tests
+- Co-rédiger le rapport final
+
 **Résultats**
 - Conception et simulation du réseau à l'aide du framework Contiki/Cooja, en langage C
 - Développement de modules CoAP, 6TiSCH, IEEE802.15, CANBUS 
 - Évaluation de la bande passante, de la latence et de la fiabilité du réseau à différentes échelles et niveaux de trafic`,
-    tags: ["Cooja", "Contiki", "C", "Réseau", "Networking", "Embedded", "6TiSCH", "CoAP", "CANBUS", "IEEE802.15"],
+    tags: ["Cooja", "Contiki", "Contiki NG", "C", "Réseau", "Networking", "Embedded", "6TiSCH", "CoAP", "CANBUS", "IEEE802.15"],
     cover: "images/network-diagram-of-shelf.png",
+    coverCaption: "Diagramme réseau étendu du réseau choisi",
     images: [
-      "images/network-diagram_multihop.png"
+      { src: "images/network-diagram_multihop.png", caption: "Diagramme de l'architecture choisie" }
     ],
     files: [
       { name: "Rapport", path: "files/5LIC0_Report_Group_3.pdf" }
@@ -272,8 +304,9 @@ Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des 
 - Nettoyage du nuage de points final`,
     tags: ["Python", "PyTorch", "ROS", "3D", "OpenCV", "Open3D", "NumPy"],
     cover: "images/canvas.png",
+    coverCaption: "Nuage de points partiellement filtré",
     files: [
-      { name: "files/report.pdf", path: "files/5LSH0_Assignment_3_Computer_Vision_3D_Point_Cloud_Filtering.pdf" }
+      { name: "Rapport", path: "files/5LSH0_Assignment_3_Computer_Vision_3D_Point_Cloud_Filtering.pdf" }
     ]
   },
 
@@ -300,8 +333,9 @@ Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des 
 - Réglage du seuil de classification pour maximiser le recall/precision/F1`,
     tags: ["Python", "PyTorch", "ML", "Autoencodeur", "MNIST"],
     cover: "images/MNIST2.png",
+    coverCaption: "Processus de reconstruction de chiffres MNIST via un autoencodeur",
     files: [
-      { name: "files/report.pdf", path: "files/5LSH0_Assignment_2_Computer_Vision_AutoEncoders.pdf" }
+      { name: "Rapport", path: "files/5LSH0_Assignment_2_Computer_Vision_AutoEncoders.pdf" }
     ]
   },
 
@@ -326,8 +360,9 @@ Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des 
 - Classification MNIST fiable à 98.6%`,
     tags: ["Python", "PyTorch", "ML", "Classification", "MNIST"],
     cover: "images/training_high_score.png",
+    coverCaption: "Classification de chiffre MNIST: performances maximales obtenues",
     files: [
-      { name: "files/report.pdf", path: "files/report.pdf" }
+      { name: "Rapport", path: "files/report.pdf" }
     ]
   },
 
@@ -342,11 +377,16 @@ Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des 
 **Travaux réalisés**:
 - Conception d'un contrôleur PID pour contrôler un système flexible de deux moteurs (étude des pôles, analyse des lieux d'Evans...) et réglage des gains.
 - Conception d'un contrôleur à espace d'état pour un système instable et non-linéaire (boule magnétique en sustentation), avec conception d'un observateur d'état.
-- Validation sur banc d’essais en laboratoire`,
+- Validation sur banc d’essais en laboratoire
+
+**Résultats**
+- Stabilisation et contrôle des deux systèmes 
+- Amélioration itérative des performances des systèmes asservis`,
     tags: ["Contrôle", "Automatique", "MATLAB"],
     cover: "images/control.jpeg",
+    coverCaption: "Système de moteurs connecté par axe flexible (premier système à controller)",
     images: [
-      "images/sisotool-basic-plant-GxH-OL.png"
+      { src: "images/sisotool-basic-plant-GxH-OL.png", caption: "Diagrammes de stabilité d'un contrôleur PID développé" }
     ]
   },
 
@@ -360,7 +400,7 @@ Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des 
 
 **Missions réalisées**
 - Bilan de liaison sur RADAR
-- Calcul de fonction d’ambiguïté sur RADAR
+- Calcul de fonction d’ambiguïté sur RADAR et création de filtre adapté
 - Simulation et conception de systèmes RADAR (type d'antenne, puissance, fréquence, etc.)
 - Évaluation et simulation de différentes formes d'onde sur RADAR
 - Calcul de profil distance-vitesse sur RADAR
@@ -368,7 +408,8 @@ Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des 
 - Traitement d'image stéréo pour obtenir une carte de profondeur
 - Utilisation de YOLO pour classifier les éléments d'une image`,
     tags: ["Python", "OpenCV", "YOLO", "RADAR", "CV", "Vision par ordinateur", "ML", "MATLAB"],
-    cover: "images/ambiguity.png"
+    cover: "images/ambiguity.png",
+    coverCaption: "Fonction d’ambiguïté d'un système RADAR simulé"
   },
 
   {
@@ -388,11 +429,17 @@ Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des 
 - Collecte d'un grand nombre de posts discutant de l'IA 
 - Traitement des données collectées: suppression de faux positifs, extraction de mots-clés
 - Étude des mots-clés et sentiments extraits
-- Étude des sujets de discussion liés à l'IA`,
+- Étude des sujets de discussion liés à l'IA
+
+**Mon rôle**
+- Concevoir un scraper web sous Python/Selenium
+- Obtenir les résultats bruts à l'aide de ce scraper
+- Assister dans l'exploitation de ces données`,
     tags: ["R", "Python", "Data science", "Twitter", "X", "IA", "ChatGPT", "MidJourney"],
     cover: "images/wordcloud.jpeg",
+    coverCaption: "Nuage de mots obtenu après analyse du contenu en ligne",
     images: [
-      "images/graph.jpeg"
+      { src: "images/graph.jpeg", caption: "Graphe Gephi de l'analyse effectuée, par sujets" }
     ],
     files: [
       { name: "Rapport", path: "files/Rapport-IC05-A23-ChatGPT-IA.pdf" }
@@ -417,11 +464,18 @@ Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des 
 - Utilisation de la bi/trilatération pour estimer la position de la balise
 - Création de diagrammes AADL, analyse WCET
 
+**Mon rôle**
+- Concevoir l'approche théorique/algorithmique utilisée par l'application finale
+- Effectuer les prises de mesure nécessaires à l'entrainement du modèle ML
+- Rédaction du rapport final
+
 **Résultats**
-- Détection de la balise BLE dissimulée`,
+- Détection de la balise BLE dissimulée. Il s'agit du seul projet étudiant ayant abouti pour cette UV (parmi les 5).`,
+    tags: ["iOS", "Android", "BLE", "Bluetooth", "IoT", "Swift", "Friis", "Radio", "ML"],
     cover: "images/Screenshot_10-12-2026_152338_.jpeg",
+    coverCaption: "Divers balises BLE",
     images: [
-      "images/Screenshot_10-12-2026_15233_.jpeg"
+      { src: "images/Screenshot_10-12-2026_15233_.jpeg", caption: "Aperçu de l'application finale" }
     ],
     files: [
       { name: "Rapport", path: "files/Rapport-MI12-1.pdf" }
@@ -430,18 +484,25 @@ Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des 
 
   {
     title: "Analyse matériaux - étude et sélection de matériaux pour un taxi volant (JO2024)",
-    subtitle: "Projet universitaire",
+    subtitle: "Projet universitaire - UTC",
     category: "Projet universitaire",
     date: "2023",
     role: "Projet universitaire, 5 étudiants",
     description: `Projet universitaire réalisé dans le cadre de l'UV MQ17 (résistance des matériaux) en 2023.
 
-**Enjeux**:
+**Enjeux:**
 - Projet centré autour du projet de taxi volant VoloCity en conception pour les JO 2024
 - Réalisation d'une étude concernant les différents composants critiques du taxi volant (châssis, hélices, etc.)
-- Choix motivé de matériaux pour chaque composant en fonction de besoins techniques, commerciaux et environnementaux`,
+- Choix motivé de matériaux pour chaque composant en fonction de besoins techniques, commerciaux et environnementaux
+
+**Mon rôle:**
+- Analyse des besoins associés à une rotor d'hélicoptère
+- Choix motivé de matériaux
+- Gestion du projet en tant que cheffe de groupe, coordination avec notre enseignant attitré
+- Co-rédaction du rapport final`,
     tags: ["RDM", "Matériaux", "Analyse"],
-    cover: "images/volocity.jpeg"
+    cover: "images/volocity.jpeg",
+    coverCaption: "Hélicoptère volant VOLOCITY (image promotionelle)"
   },
 
   {
@@ -458,6 +519,7 @@ Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des 
 - Prise de mesures sur instruments en conditions réelles
 - Rédaction d'un rapport complet sur nos résultats.
 
+**Mon rôle:**
 Dans le cadre de ce projet, j'ai agi en tant que cheffe d'équipe: 
 - Division du projet en tâches/sous-projets 
 - Définition de groupes de travail
@@ -466,6 +528,7 @@ Dans le cadre de ce projet, j'ai agi en tant que cheffe d'équipe:
 Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumentation d'un véhicule électrique.`,
     tags: ["Capteurs", "Métrologie", "RGBD", "LIDAR", "Véhicule"],
     cover: "images/yoloML.jpeg",
+    coverCaption: "Classification d'objets dans un flux vidéo avec Yolo (ML)",
     images: [
       { src: "images/RGBD.jpeg", caption: "Mesure avec caméra RGBD Intel" }
     ]
@@ -494,9 +557,10 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
 - Démonstration du prototype`,
     tags: ["CAO", "CAD", "SolidWorks", "Robotics", "Arduino", "C", "3D", "Mécanique"],
     cover: "images/IMG_20210607_012835.jpg",
+    coverCaption: "Pièces du lanceur prototype",
     images: [
-      "images/Capture.PNG",
-      "images/embrayage.jpg"
+      { src: "images/Capture.PNG", caption: "Modèles CAO des pièces imprimées pour le prototype" },
+      { src: "images/embrayage.jpg", caption: "Illustration du principe de fonctionnement de l'embrayage centrifuge choisi" }
     ],
     files: [
       { name: "Poster", path: "files/Poster-PT-final.pdf" }
@@ -525,7 +589,8 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
 - Sport
 - etc.`,
     tags: ["Santé", "Communication", "Outreach", "Canva", "RDR", "ERS", "Santé mentale", "Santé physique"],
-    cover: "images/LogoERS_rouge-sans-fond-1024x1022.png"
+    cover: "images/LogoERS_rouge-sans-fond-1024x1022.png",
+    coverCaption: "Logo du service ERS de l'UTC"
   },
 
   {
@@ -566,9 +631,10 @@ Premier essai en février 2022. Deuxième essai à la fin de l'été 2026, avec 
       "Archive": "https://probablyemma.github.io/quora_portfolio/"
     },
     description: `Communication en ligne sur des sujets liés à l'informatique, l'aérospatiale et l'architecture informatique.
+Ecriture en anglais.
 
 Accumulation de ~18 millions de vues sur cette période.`,
-    tags: ["Communication", "Science", "Informatique", "Aérospatiale", "Ecriture"],
+    tags: ["Communication", "Science", "Informatique", "Aérospatiale", "Écriture", "Anglais"],
     cover: "images/quora.png",
     images: [
       "images/quora.png"

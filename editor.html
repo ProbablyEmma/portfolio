@@ -132,11 +132,11 @@ dialog .btn.primary{background:var(--accent);border-color:var(--accent);color:#f
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const KNOWN_P = ["like","title","subtitle","id","category","date","role","featured","hidden","summary","info","description","tags","cover","images","links","files"];
-  const KNOWN_S = ["name","photo","tagline","links","footer"];
+  const KNOWN_P = ["like","title","subtitle","id","category","date","role","featured","hidden","summary","info","description","tags","cover","coverCaption","images","links","files"];
+  const KNOWN_S = ["name","photo","tagline","links","footer","categoryColors","contact"];
   const EMPTY_ROW = {
     images: () => ({ src: "", caption: "" }), links: () => ({ label: "", url: "" }),
-    files: () => ({ name: "", path: "" }), info: () => ({ k: "", v: "" })
+    files: () => ({ name: "", path: "" }), contact: () => ({ label: "", value: "", url: "" }), info: () => ({ k: "", v: "" })
   };
 
   // main = French (content.js), alt = English (content-en.js)
@@ -159,7 +159,7 @@ dialog .btn.primary{background:var(--accent);border-color:var(--accent);color:#f
       like: p.like || "", title: p.title || "", subtitle: p.subtitle || "", id: p.id || "", category: p.category || "",
       date: p.date || "", role: p.role || "",
       featured: alt ? tri(p.featured) : !!p.featured, hidden: alt ? tri(p.hidden) : !!p.hidden,
-      summary: p.summary || "", description: p.description || "", tags: (p.tags || []).join(", "), cover: p.cover || "",
+      summary: p.summary || "", description: p.description || "", tags: (p.tags || []).join(", "), cover: p.cover || "", coverCaption: p.coverCaption || "",
       info: Object.keys(p.info || {}).map((k) => ({ k, v: p.info[k] })),
       images: (p.images || []).map((i) => typeof i === "string" ? { src: i, caption: "" } : { src: i.src || "", caption: i.caption || "" }),
       links: (p.links || []).map((l) => ({ label: l.label || "", url: l.url || "" })),
@@ -168,6 +168,8 @@ dialog .btn.primary{background:var(--accent);border-color:var(--accent);color:#f
     };
   }
   const toEdS = (s) => ({ name: s.name || "", photo: s.photo || "", tagline: s.tagline || "", footer: s.footer || "",
+    colors: Object.assign({}, s.categoryColors),
+    contact: (s.contact || []).map((c) => ({ label: c.label || "", value: c.value || "", url: c.url || "" })),
     links: (s.links || []).map((l) => ({ label: l.label || "", url: l.url || "" })), _extra: extras(s, KNOWN_S) });
 
   function adopt(kind, Sx, Px) {
@@ -208,6 +210,7 @@ dialog .btn.primary{background:var(--accent);border-color:var(--accent);color:#f
     const tags = e.tags.split(",").map((s) => s.trim()).filter(Boolean);
     if (tags.length) add("tags", "[" + tags.map(q).join(", ") + "]");
     if (e.cover.trim()) add("cover", q(e.cover.trim()));
+    if (e.coverCaption.trim()) add("coverCaption", str(e.coverCaption.trim()));
     const im = e.images.filter((i) => i.src.trim());
     if (im.length) add("images", serList(im, "    ", (i) => i.caption.trim()
       ? "{ src: " + q(i.src.trim()) + ", caption: " + q(i.caption.trim()) + " }" : q(i.src.trim())));
@@ -225,6 +228,10 @@ dialog .btn.primary{background:var(--accent);border-color:var(--accent);color:#f
     if (!alt || s.tagline.trim()) Sl.push("  tagline: " + str(s.tagline.trim()));
     if (!alt || s.links.some((l) => l.url.trim())) Sl.push("  links: " + serLinks(s.links, "  "));
     if (!alt || s.footer.trim()) Sl.push("  footer: " + str(s.footer));
+    const ct = s.contact.filter((c) => c.value.trim());
+    if (ct.length) Sl.push("  contact: " + serList(ct, "  ", (c) => "{ label: " + q(c.label.trim()) + ", value: " + q(c.value.trim()) + (c.url.trim() ? ", url: " + q(c.url.trim()) : "") + " }"));
+    const cc = Object.keys(s.colors).filter((k) => s.colors[k]);
+    if (cc.length) Sl.push("  categoryColors: {\n" + cc.map((k) => "    " + q(k) + ": " + q(s.colors[k])).join(",\n") + "\n  }");
     Object.keys(s._extra).forEach((k) => Sl.push("  " + key(k) + ": " + JSON.stringify(s._extra[k])));
     const head = alt
       ? "/* English version, written by editor.html. Anything left out here is copied from the French content.js. */\n\n"
@@ -300,6 +307,16 @@ dialog .btn.primary{background:var(--accent);border-color:var(--accent);color:#f
       '<div><button type="button" class="ghost" data-act="addrow" data-arr="' + arr + '">' + addLabel + "</button></div></div>";
   }
   const same = () => (isAlt() ? '<p class="hint">Leave empty to use the French version’s.</p>' : "");
+  function colorsHTML() {
+    const cats = [...new Set(S().projects.map((x) => (x.category || (parentOf(x) || {}).category || "").trim()).filter(Boolean))];
+    if (!cats.length) return "";
+    const colors = cur().colors;
+    return "<h3>Category colors</h3>" +
+      '<p class="hint">Background color of the cards for each category. “Reset” goes back to white.' + (isAlt() ? " Category names are matched exactly, so use the English names here." : "") + "</p>" +
+      '<div class="rows">' + cats.map((k) => '<div class="row"><span style="flex:1">' + esc(k) + "</span>" +
+        '<input type="color" style="width:64px;flex:none;padding:2px" data-cc="' + esc(k) + '" value="' + esc(colors[k] || "#ffffff") + '" aria-label="Color for ' + esc(k) + '">' +
+        '<button type="button" class="ghost" data-act="cc-clear" data-cat="' + esc(k) + '">Reset</button></div>').join("") + "</div>";
+  }
   const topBtn = '<button type="button" class="ghost mobile-only" data-act="top">← All projects</button>';
 
   function renderPanel() {
@@ -311,7 +328,9 @@ dialog .btn.primary{background:var(--accent);border-color:var(--accent);color:#f
         pickField("Photo", "photo", "images/", "images/me.jpg", "Square photos work best. Leave empty for no photo.") +
         fld("Tagline", "tagline", { area: true, rows: 5, wide: true, hint: "Press Enter for a new line. Start a line with “- ” for a bullet." }) +
         fld("Footer text", "footer", { wide: true }) + "</div>" +
-        "<h3>Buttons under your name</h3>" + same() + rows("links", [{ k: "label", ph: "Label (e.g. GitHub)" }, { k: "url", ph: "https://… or mailto:… or files/cv.pdf" }], "+ Add button");
+        "<h3>Buttons under your name</h3>" + same() + rows("links", [{ k: "label", ph: "Label (e.g. GitHub)" }, { k: "url", ph: "https://… or mailto:… or files/cv.pdf" }], "+ Add button") +
+        "<h3>Contact info</h3>" + '<p class="hint">Shown in a “Contact” dropdown button after the buttons above. Emails and phone numbers become clickable automatically; fill “Link” only to override that.</p>' + same() +
+        rows("contact", [{ k: "label", ph: "Label (e.g. Email, Phone)" }, { k: "value", ph: "Value (e.g. you@mail.com, +33 6 12 34 56 78)" }, { k: "url", ph: "Link (optional)" }], "+ Add contact info") + colorsHTML();
       return;
     }
     if (!c) { p.innerHTML = '<div class="empty-state">Pick a project on the left, or click “Add project”.</div>'; return; }
@@ -344,7 +363,8 @@ dialog .btn.primary{background:var(--accent);border-color:var(--accent);color:#f
       '<div class="grid2">' + fld("Full description", "description", { area: true, rows: 9, wide: true,
         hint: "Blank line = new paragraph. Start a line with “- ” for a bullet. **bold**, *italic* and [text](https://url) work." }) +
         fld("Tags", "tags", { wide: true, ph: "Python, SQL, Teamwork", hint: "Separate with commas." }) + "</div>" +
-      "<h3>Images</h3><div class=\"grid2\">" + pickField("Cover image (card thumbnail, also the first picture when opened)", "cover", "images/", "images/my-project-cover.png", "Optional. If empty, the first gallery image is used.") + "</div>" +
+      "<h3>Images</h3><div class=\"grid2\">" + pickField("Cover image (card thumbnail, also the first picture when opened)", "cover", "images/", "images/my-project-cover.png", "Optional. If empty, the first gallery image is used.") +
+        fld("Cover caption", "coverCaption", { wide: true, hint: "Optional. Shown under the cover when the project is opened." }) + "</div>" +
       '<p class="hint" style="margin:1rem 0 .5rem">More pictures (shown after the cover when the project is opened):</p>' + same() +
       rows("images", [{ k: "src", ph: "images/screenshot.png" }, { k: "caption", ph: "Caption (optional)" }], "+ Add image", { k: "src", dir: "images/" }) +
       "<h3>Links</h3>" + same() + rows("links", [{ k: "label", ph: "Label (e.g. Source code)" }, { k: "url", ph: "https://…" }], "+ Add link") +
@@ -361,6 +381,8 @@ dialog .btn.primary{background:var(--accent);border-color:var(--accent);color:#f
       if (sel !== "site" && ["title", "category", "featured", "hidden", "like"].includes(t.dataset.f)) renderList();
       if (t.dataset.f === "like") renderPanel();
       setDirty();
+    } else if (t.dataset.cc !== undefined) {
+      c.colors[t.dataset.cc] = t.value; setDirty();
     } else if (t.dataset.arr) {
       c[t.dataset.arr][+t.dataset.i][t.dataset.k] = t.value; setDirty();
     }
@@ -510,7 +532,8 @@ dialog .btn.primary{background:var(--accent);border-color:var(--accent);color:#f
     }
     const c = cur(); if (!c) return;
     const ps = S().projects;
-    if (act === "addrow") { c[b.dataset.arr].push(EMPTY_ROW[b.dataset.arr]()); setDirty(); renderPanel(); }
+    if (act === "cc-clear") { delete c.colors[b.dataset.cat]; setDirty(); renderPanel(); }
+    else if (act === "addrow") { c[b.dataset.arr].push(EMPTY_ROW[b.dataset.arr]()); setDirty(); renderPanel(); }
     else if (act === "delrow") { c[b.dataset.arr].splice(+b.dataset.i, 1); setDirty(); renderPanel(); }
     else if (act === "pick") chooseFile(b.dataset.dir, (v) => { c[b.dataset.arr][+b.dataset.i][b.dataset.k] = v; setDirty(); renderPanel(); });
     else if (act === "pickf") chooseFile(b.dataset.dir, (v) => { c[b.dataset.f] = v; setDirty(); renderPanel(); });
