@@ -7,7 +7,9 @@ const SITE = {
   tagline: `Double-diplômée de l'Université de Technologie de Compiègne (UTC) avec une spécialisation en robotique et en fusion de capteurs.
   
   - Diplôme d'ingénieur mécanique -- spécialisation mécatronique (IM-MARS)
-  - Master 2 ingénierie des systèmes complexes -- mention robotique, automatique et systèmes intelligents (ISC-ARS)`,
+  - Master 2 ingénierie des systèmes complexes -- mention robotique, automatique et systèmes intelligents (ISC-ARS)
+
+Je suis actuellement en recherche d'emploi, pour un poste centré sur la robotique: fusion de capteurs, estimation d'état, navigation, contrôle...`,
   links: [
     { label: "GitHub", url: "https://github.com/ProbablyEmma" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/emma-boulesteix/" },
@@ -559,13 +561,18 @@ Premier essai en février 2022. Deuxième essai à la fin de l'été 2026, avec 
   {
     title: "Communication scientifique en ligne",
     category: "Projet personnel",
-    date: "2016-2020",
-    summary: "En construction",
+    date: "2016-2021",
+    info: {
+      "Archive": "https://probablyemma.github.io/quora_portfolio/"
+    },
     description: `Communication en ligne sur des sujets liés à l'informatique, l'aérospatiale et l'architecture informatique.
 
-Accumulation de ~18 millions de vues sur cette période.
-
-DÉPÔT GITHUB PAGES EN COURS DE CONSTRUCTION`
+Accumulation de ~18 millions de vues sur cette période.`,
+    tags: ["Communication", "Science", "Informatique", "Aérospatiale", "Ecriture"],
+    cover: "images/quora.png",
+    images: [
+      "images/quora.png"
+    ]
   }
 
 ];
