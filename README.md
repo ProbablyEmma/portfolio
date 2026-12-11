@@ -1,99 +1,100 @@
-# My portfolio
+# Portfolio
 
 A one-link portfolio for GitHub Pages. No coding, no build step.
-You only ever edit **content.js**, and drop images/files into their folders.
 
-## Put it online (one time, about 10 minutes)
+Your content lives in **content.js** (French) and, optionally, **content-en.js** (English).
+Pictures go in `images/`, PDFs and other files in `files/`.
 
-1. On github.com, click **New repository**. Name it `your-username.github.io`
-   (this gives you the clean address `https://your-username.github.io`). Make it **Public**.
-2. Click **uploading an existing file** and drag in everything from this folder
-   (`index.html`, `style.css`, `app.js`, `content.js`, and the `images` and `files` folders; `editor.html` and `README.md` are optional).
-   Click **Commit changes**.
-3. Go to **Settings > Pages**. Under "Build and deployment", set Source to
-   **Deploy from a branch**, choose branch **main** and folder **/ (root)**, then **Save**.
-4. Wait a minute or two. Your site is live at `https://your-username.github.io`.
+## What each file does
 
-If you named the repo something else (e.g. `portfolio`), the address is
-`https://your-username.github.io/portfolio`.
+- `index.html`, `app.js`, `style.css`, `extra.css`: the website itself (you never need to edit these).
+- `content.js`: your main version (name, tagline, buttons and all projects).
+- `content-en.js`: the optional English version.
+- `editor.html`: a form-based editor for the two content files (see below).
 
-## Make it yours
+## Updating from the previous version
 
-Open **content.js** on GitHub and click the pencil icon to edit. Change `SITE` (name, tagline, links), then edit the sample projects.
+Copy these files over the old ones and leave everything else alone:
+`index.html`, `app.js`, `extra.css`, `editor.html`, `content-en.js`, `README.md`.
+Your `content.js`, `style.css`, `images/` and `files/` are not touched.
+(`extra.css` is new: it holds the styles for the language buttons and hidden projects.)
 
-- **Your photo:** upload it to the `images` folder (e.g. `images/me.jpg`) and set `photo: "images/me.jpg"`. Square photos work best (it is shown as a circle). Use `photo: ""` for none.
-- **Line breaks in the tagline:** write the tagline in `backticks` and press Enter where you want the break.
+## Editing from your phone (or anywhere)
 
-## The easy way: editor.html (no code editing)
+Upload `editor.html` to the repository too. Then open `https://your-username.github.io/editor.html`.
+It does nothing without your private token, so having it online is safe.
 
-Double-click **editor.html** (in the unzipped folder, on your computer) to open a simple form-based editor. It is not part of the website: you only use it on your own computer.
+One-time setup:
 
-- Add, edit, duplicate, reorder and delete projects, and edit your name, photo, tagline and buttons.
-- Add any "extra details" (Company, Location, Grade...) with the **+ Add detail** button.
-- **Choose file...** buttons fill in image and file paths for you. You still need to upload the actual image or file into the `images` or `files` folder on GitHub.
-- **Save:** in Chrome or Edge, click **Open content.js** once and pick the content.js in your folder; after that, Save writes straight into it. In other browsers, Save downloads a new content.js that you drop over the old one.
-- Then upload the changed files (content.js plus any new images/files) to GitHub as in the steps above.
-- Prefer not to use a file? **Copy code** copies everything; on GitHub, open content.js, select all, paste, commit.
+1. On github.com: profile picture > **Settings** > **Developer settings** > **Personal access tokens** > **Fine-grained tokens** > **Generate new token**.
+2. Repository access: **Only select repositories**, pick your portfolio repository. Permissions: **Contents = Read and write**. Choose an expiry date, create it, and copy the token (it starts with `github_pat_`).
+3. In the editor, tap **GitHub**, enter `your-username/your-repo` and paste the token, tap **Connect**.
+   The token is stored only in that browser. If you lose the phone, delete the token on GitHub.
 
-Saving with the editor rewrites content.js in a tidy format and drops any comments you had in it.
+After that: edit, then tap **Publish**. The editor commits to GitHub and the site updates in a minute or two.
+The **Choose file...** buttons upload pictures and files straight to the repository (big photos are shrunk first).
 
-## Or edit by hand: add a project
+Tip: use "Add to Home Screen" on the editor page to get an app-style shortcut.
 
-Copy this block, paste it inside the `PROJECTS = [ ... ]` list (put a comma after the block above it), and fill it in:
+## Editing on a computer without GitHub connection
+
+Double-click `editor.html` in the unzipped folder. **Save** downloads (or, in Chrome/Edge after **Open file**, directly overwrites) the changed content files; then upload them to GitHub.
+
+## Languages
+
+If `content-en.js` contains at least one project, visitors get **FR | EN** buttons at the top of the page.
+The English version is separate: it has its own tagline, footer and project list.
+
+- In the editor, switch to **English** and open **Not translated yet**: tap a project to start its English version.
+- Each English project can say `like: "<exact French title>"`. Everything you leave empty (photos, files, dates, tags, links...) is copied from that French project, so you usually only write the text.
+- Without `like`, an English project is completely independent.
+- A link like `https://you.github.io/?lang=en#project-name` opens the English version straight away.
+
+## Hiding less important projects
+
+Add `hidden: true` to a project (or tick **Hide by default** in the editor). Hidden projects are not shown at first; visitors see a **Show N more projects** button at the bottom, and can hide them again. They also appear when someone searches, and direct links to them still work. While revealed they get a dashed outline and are listed after the others.
+
+## Pictures
+
+The cover image is also the first picture when a project is opened. Extra pictures are listed in `images:` and follow it (a picture listed in both places is shown once).
+
+## Adding a project by hand
 
 ```js
   {
     title: "My Project",
-    category: "Uni",             // new categories create new filter buttons automatically
-    subtitle: "Acme Ltd",        // optional: shows under the title (company, event, course...)
-    date: "2026-03",             // YYYY-MM, used for sorting. Ranges work: "2025-06 to 2025-08" or "2025-06 to present"
-    info: {                      // optional: ANY labels you like, each shown as a row in the detail view
-      "Location": "London, UK",
-      "Supervisor": "Dr Jane Smith"
-    },
-    role: "Solo project",        // optional
-    featured: false,             // true = shows first by default
-    summary: "One sentence that appears on the card.",
-    description: `Longer text for the detail view.
+    subtitle: "Acme Ltd",                  // optional
+    category: "Pro",                       // new names create new filter buttons
+    date: "2026-03",                       // free text; YYYY-MM or ranges sort best
+    role: "Solo project",                  // optional
+    featured: false,                       // true = shown first
+    hidden: false,                         // true = hidden by default
+    summary: "One sentence for the card.", // optional (else the first line of the description)
+    info: { "Location": "London", "Supervisor": "Dr Smith" },
+    description: `Text.
 
-Blank line = new paragraph.
-
-- start a line with a dash for a bullet
-- **bold** and [link text](https://example.com) work too`,
-    tags: ["Python", "Data"],
-    cover: "images/my-project-cover.png",
-    images: ["images/my-project-1.png", { src: "images/my-project-2.png", caption: "The results page" }],
-    links: [
-      { label: "Source code", url: "https://github.com/you/my-project" },
-      { label: "Live demo",   url: "https://example.com" }
-    ],
-    files: [
-      { name: "Project report", path: "files/my-project-report.pdf" }
-    ]
+- bullet
+- **bold**, *italic* and [link](https://example.com)`,
+    tags: ["Python", "ROS"],
+    cover: "images/cover.jpg",
+    images: ["images/a.jpg", { src: "images/b.jpg", caption: "Result" }],
+    links: [{ label: "Source code", url: "https://github.com/you/repo" }],
+    files: [{ name: "Report", path: "files/report.pdf" }]
   },
 ```
 
-Every line except `title`, `category` and `summary` is optional: delete what you don't need.
-With no image, the card gets a coloured tile with the project's first letter.
+Everything except `title` and `category` is optional. File names are case-sensitive.
 
-### Images and files
+## Put it online (first time)
 
-- Upload images into the **images** folder and files (PDFs, slides, zips) into the **files** folder
-  (GitHub: open the folder > **Add file > Upload files**).
-- In content.js refer to them as `images/name.png` or `files/name.pdf`. Names are case-sensitive and should not contain spaces.
-- Your CV: upload it as `files/cv.pdf` and the "CV (PDF)" button works.
-
-### Share a single project
-
-Opening a project adds its name to the address (e.g. `https://you.github.io/#library-management-system`).
-Send that link and the project opens straight away. To pick your own short ID, add `id: "library"` to the project.
-
-## Preview before publishing
-
-Double-click **index.html** to open it in your browser. Changes to content.js show up when you refresh.
+1. New **public** repository named `your-username.github.io`.
+2. Upload everything (drag in the files and the `images` and `files` folders), commit.
+3. **Settings > Pages**: Deploy from a branch, branch `main`, folder `/ (root)`.
+4. Live at `https://your-username.github.io` after a minute or two.
 
 ## Common problems
 
-- **Page is blank:** a comma or quote is missing in content.js. Check the line just above where you last edited.
-- **Image doesn't show:** the file name or path doesn't match exactly (check capital letters and the extension).
-- **Changes don't appear online:** wait a minute, then hard refresh (Ctrl+Shift+R or Cmd+Shift+R).
+- **Blank page:** a comma or quote is missing in a content file. Use the editor, which writes the files for you.
+- **Image doesn't show:** the name or path doesn't match exactly (capital letters, extension).
+- **Change not visible:** wait a minute, then hard refresh (Ctrl+Shift+R, or Cmd+Shift+R).
+- **No EN button:** `content-en.js` is missing from the repository or has no projects yet.

@@ -1,23 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio</title>
-  <meta name="description" content="Selected projects">
+  <meta name="description" content="Portfolio">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extra.css">
 </head>
 <body>
   <header class="top">
-    <div class="wrap hero">
-      <img id="photo" class="photo" alt="" hidden>
-      <div class="hero-text">
-        <h1 id="name"></h1>
-        <p class="tagline" id="tagline"></p>
-        <nav class="links" id="links" aria-label="Profile links"></nav>
+    <div class="wrap">
+      <div class="lang" id="lang" role="group" hidden>
+        <button type="button" data-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-lang="en" aria-label="English">EN</button>
+      </div>
+      <div class="hero">
+        <img id="photo" class="photo" alt="" hidden>
+        <div class="hero-text">
+          <h1 id="name"></h1>
+          <div class="tagline" id="tagline"></div>
+          <nav class="links" id="links" aria-label="Profile links"></nav>
+        </div>
       </div>
     </div>
   </header>
@@ -29,12 +36,7 @@
         <label class="sr" for="search">Search projects</label>
         <input id="search" type="search" placeholder="Search projects or tags">
         <label class="sr" for="sort">Sort projects</label>
-        <select id="sort">
-          <option value="featured">Featured first</option>
-          <option value="newest">Newest</option>
-          <option value="oldest">Oldest</option>
-          <option value="az">A to Z</option>
-        </select>
+        <select id="sort"></select>
       </div>
     </div>
   </div>
@@ -46,6 +48,9 @@
       <p>No projects match that search.</p>
       <button type="button" id="reset">Show all projects</button>
     </div>
+    <div class="more" id="more" hidden>
+      <button type="button" id="toggle-hidden" aria-expanded="false"></button>
+    </div>
   </main>
 
   <footer class="wrap foot" id="foot"></footer>
@@ -56,6 +61,7 @@
   </dialog>
 
   <script src="content.js"></script>
+  <script src="content-en.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

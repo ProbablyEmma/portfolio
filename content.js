@@ -20,184 +20,115 @@ const SITE = {
 const PROJECTS = [
 
   {
-    title: "Implémentation d'une boucle VSLAM",
+    title: "STAGE -- Navigation autonome et interaction avec un robot terrestre via la réalité mixte",
+    subtitle: "Heudiasyc -- CNRS/UTC UMR 7253",
+    category: "Pro",
+    date: "02/2026 - 08/2026",
+    role: "Projet réalisé en solo",
+    featured: true,
+    summary: "Projet de fin d'études: conception d'un prototype d'interaction homme-machine/homme-robot utilisant la réalité mixte.",
+    info: {
+      "Superviseur": "Jossue Carino Escobar"
+    },
+    description: `**NOTE**: article de journal/conférence en cours de réalisation
+
+**Travaux réalisés**
+- Conception et implémentation en autonomie d’un estimateur d’état 6DoF par fusion de capteurs (suivi optique, IMU, vitesse) à haute précision; développement et intégration de lois de commande et de la boucle de navigation
+- Conception full-stack d’une architecture logicielle modulaire et extensible pour système robotique, facilitant le remplacement de capteurs et de modules
+- Développement d’une chaîne perception–contrôle–jumeau numérique : pont robotique-XR bidirectionnel pour la téléopération et le suivi d’un robot via son jumeau numérique
+- Démo XR sous Unity (Apple Vision Pro) — suivi des mains et interaction gestuelle pour le contrôle du robot
+
+**Ce que j'ai appris**
+- Gérer un projet complexe
+- Mener une étude bibliographique pour mieux cerner une problématique finale
+- Prendre des décisions rapidement et en autonomie face à un projet dynamique
+- Concevoir une architecture modulaire pour assurer sa flexibilité future 
+- Répondre aux besoins dynamiques de mes collaborateurs
+- Devenir autonome sur un grand nombre de technologies différentes, rapidement
+- Communiquer et collaborer dans un environnement de laboratoire de recherche
+
+*Projet confidentiel: code, méthodes précises et résultats obtenus non disponibles*`,
+    tags: ["ROS2", "Python", "C++", "C#", "Unity", "VisionOS", "Polyspatial", "Ubuntu", "Git", "VSLAM", "Contrôle", "Robotique", "Navigation", "UKF", "Estimation d'état"],
+    cover: "images/XR_HMI.jpeg",
+    images: [
+      "images/XR_HMI.jpeg"
+    ]
+  },
+
+  {
+    title: "STAGE -- Développement d’un outil de calcul de prédimensionnement vibratoire",
+    subtitle: "LASA Paris",
+    category: "Pro",
+    date: "02/2024 - 08/2024",
+    role: "Stagiaire assistant ingénieur",
+    featured: true,
+    summary: "Stage niveau bac+3/4 réalisé au sein d'un bureau d'études en acoustique du bâtiment",
+    description: `**Mes missions**
+- Développement de modules de calcul (VBA/Python) pour un outil de pré-dimensionnement vibro-acoustique interne, appliqué au BTP
+- Assistance dans le cadre de travaux de dimensionnement: simulation de façade de bâtiment, de voirie
+- Participation à des campagnes de mesure vibro-acoustique sur site
+
+**Ce que j'ai appris**
+- La vie au sein d'un bureau d'études
+- Me coordonner avec une équipe technique dans la conception de modules de calcul
+- Exploiter des documentations existantes pour informer la création de modules de calcul
+- La prise de mesures en conditions réelles
+
+**NOTE**: rapport confidentiel`,
+    tags: ["Python", "VBA", "BTP", "Acoustique", "Vibration", "Mesures"],
+    cover: "images/sketchup.jpeg",
+    images: [
+      "images/mesures.jpeg"
+    ]
+  },
+
+  {
+    title: "STAGE -- Instrumentation et développement d’un système multi-capteurs de perception de l’environnement sur véhicule électrique",
+    subtitle: "Laboratoire pédagogique d’instrumentation de l’IUT d’Orsay",
+    category: "Pro",
+    date: "04/2022-07/2022",
+    role: "Projet en solo",
+    featured: true,
+    summary: "Projet de fin de DUT (3 mois, bac+2) réalisé autour d'une plateforme automobile de l'université (Renault Twizy)",
+    info: {
+      "Superviseur": "Sergio Rodriguez"
+    },
+    description: `**Mes missions**
+- Réaliser une étude des capteurs existants sur la plateforme automobile en vérifiant les résultats du projet étudiant précurseur à ce projet
+- Développer différentes chaînes de perception de l'environnement via la fusion de données multi-capteurs (RGBD/LIDAR) via le framework ROS
+- Calibration et validation des modules développés
+- Représentation de l'IUT d'Orsay au concours interuniversitaire **UTAC Challenge 2022** contre 9 autres écoles d'ingénieurs: **premier prix remporté** dans la catégorie "libre"
+
+**Ce que j'ai appris**
+- Gérer un projet complexe en autonomie
+- Exploiter de la documentation et de la littérature existante en fusion de données
+- Communiquer face à une audience, même sans préparation
+- Examiner et évaluer différentes modalités de fusion de données`,
+    tags: ["ROS", "Python", "UTAC", "LIDAR", "RGBD", "RTK", "EV", "Véhicule", "Data fusion", "Sensor fusion", "ML"],
+    cover: "images/IMG_20220512_085512.jpg",
+    images: [
+      { src: "images/IMG_20220512_182507.jpg", caption: "Premier prix UTAC" }
+    ],
+    files: [
+      { name: "Rapport", path: "files/Rapport-de-Stage-FINAL.pdf" }
+    ]
+  },
+
+  {
+    title: "Contrôle par consensus de formations multi-robots",
     subtitle: "Projet universitaire - UTC - Master 2",
     category: "Projet universitaire",
     date: "2025",
-    role: "Projet universitaire",
-    description: `Projet réalisé dans le cadre de l'UV ARS3 (Technologies et algorithmes pour les communications dans les systèmes de systèmes) en Master 2.
-
-Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des marqueurs ORB. Le dataset utilisé provient d'un système de caméras monoculaire. Le fonctionnement de l'algorithme est évalué qualitativement puis les résultats sont comparés au mouvement réel.`,
-    tags: ["Python", "ORB", "SIFT", "ML", "OpenCV", "Computer vision", "VSLAM", "SLAM", "RGB"]
-  },
-
-  {
-    title: "Projet d'émulateur Atari 2600",
-    subtitle: "En cours",
-    category: "Projet personnel",
-    date: "2022-",
-    info: {
-      "GitHub (courant)": "https://github.com/ProbablyEmma/A2600-emulator",
-      "GitHub (premier essai)": "https://github.com/ProbablyEmma/MAiMed-Emulator--Cpp-A2600-6502-emu-"
-    },
-    description: `Développement en C/C++ d'un émulateur pour l'Atari 2600.
-
-Projet actuellement en cours, j'y travaille quand j'en ai le temps.
-
-Premier essai en février 2022. Deuxième essai à la fin de l'été 2026, avec plus d'expérience en développement informatique. 
-
-**En cours**:
-- Programmation et test des instructions du CPU MOS 6502
-- Programmation et test de l'émulation de la mémoire et de ses abstractions
-- Prise de décisions concernant l'architecture souhaitée de l'émulateur
-
-**À faire**
-- Programmation et test de la puce TIA (audio + vidéo) 
-- Programmation et test du système de chargement des applications
-- Programmation et test de l'IO de la console et de l'émulateur
-- Programmation et test de l'application
-- Intégration des blocs logiciels`,
-    tags: ["C++", "6502", "Émulateur", "Atari", "Atari 2600", "MOS", "8 bit", "Rétro"],
-    cover: "images/Atari-2600-Wood-4Sw-Set.png"
-  },
-
-  {
-    title: "Étudiante Relais Santé",
-    subtitle: "ERS UTC",
-    category: "Projet personnel",
-    date: "2025-2026",
-    role: "ERS sur deux semestres",
-    description: `En tant qu'Étudiante Relais Santé à l'UTC, mes missions ont été les suivantes:
-- Gestion et réalisation de campagnes de communication sur la santé étudiante
-- Animation d'ateliers de sensibilisation à la santé étudiante
-- Coordination avec les pôles santé de l'université afin d'aider les étudiants dans le besoin
-
-**Problématiques**:
-- Santé mentale
-- Santé physique
-- Santé sexuelle
-- Nutrition
-- Addiction et réduction des risques
-- Sommeil
-- Stress
-- Sport
-- etc.`,
-    tags: ["Santé", "Communication", "Outreach", "Canva", "RDR", "ERS", "Santé mentale", "Santé physique"],
-    cover: "images/LogoERS_rouge-sans-fond-1024x1022.png"
-  },
-
-  {
-    title: "Communication scientifique en ligne",
-    category: "Projet personnel",
-    date: "2016-2020",
-    summary: "En construction",
-    description: `Communication en ligne sur des sujets liés à l'informatique, l'aérospatiale et l'architecture informatique.
-
-Accumulation de ~18 millions de vues sur cette période.
-
-DÉPÔT GITHUB PAGES EN COURS DE CONSTRUCTION`
-  },
-
-  {
-    title: "Étude bibliographique - capteurs de l'environnement",
-    subtitle: "Projet étudiant",
-    category: "Projet universitaire",
-    date: "2022",
-    role: "Projet étudiant, 13 étudiants",
-    description: `Projet réalisé dans le cadre du semestre 3 de mon DUT MP à l'IUT d'Orsay.
-
-**Travaux réalisés:**
-- Réaliser une étude concernant le fonctionnement des caméras de type RGBD et LIDAR
-- Calibration/étalonnage des capteurs
-- Prise de mesures sur instruments en conditions réelles
-- Rédaction d'un rapport complet sur nos résultats.
-
-Dans le cadre de ce projet, j'ai agi en tant que cheffe d'équipe: 
-- Division du projet en tâches/sous-projets 
-- Définition de groupes de travail
-- Coordination entre les différents groupes 
-
-Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumentation d'un véhicule électrique.`,
-    tags: ["Capteurs", "Métrologie", "RGBD", "LIDAR", "Véhicule"],
-    cover: "images/yoloML.jpeg",
-    images: [
-      { src: "images/RGBD.jpeg", caption: "Mesure avec caméra RGBD Intel" }
-    ]
-  },
-
-  {
-    title: "Conception d'un lanceur/catapulte de balles de ping-pong contrôlé par ordinateur",
-    subtitle: "Projet universitaire - DUT MP",
-    category: "Projet universitaire",
-    date: "2021",
-    role: "Projet étudiant, 2 étudiants",
-    description: `Projet réalisé dans le cadre de mon DUT MP à l'IUT d'Orsay.
-
-
-**Objectif**
-- Créer un système capable de lancer une balle de ping-pong
-- Contrôler ce lanceur à l'aide d'une carte Arduino
-- Approcher le problème avec une solution technique différente des projets des années passées
-- Gérer un projet sur un semestre
- 
-**Travaux réalisés**
-- Étude des besoins mécaniques du projet
-- Impression 3D des pièces du système
-- Dimensionnement d'un embrayage à force centrifuge
-- Contrôle de servomoteurs à l'aide d'une carte Arduino
-- Démonstration du prototype`,
-    tags: ["CAO", "CAD", "SolidWorks", "Robotics", "Arduino", "C", "3D", "Mécanique"],
-    cover: "images/IMG_20210607_012835.jpg",
-    images: [
-      "images/Capture.PNG",
-      "images/embrayage.jpg"
-    ],
+    role: "Groupe de 3 étudiants",
+    summary: "Projet réalisé dans le cadre d'un cours portant sur les stratégies de contrôle avancées.",
+    description: `**Enjeux principaux**
+- Développer une stratégie de contrôle collaborative pour un essaim composé de plusieurs robots
+- Simuler le système, vérifier la stabilité des lois de contrôle 
+- Evaluer l'influence de différents paramètres propres à la loi de contrôle sur la performance et la stabilité du système (gains, topologie de communication, nombre d'agents...)`,
+    tags: ["MATLAB", "Simulink", "Contrôle"],
+    cover: "images/sample_interface.png",
     files: [
-      { name: "Poster", path: "files/Poster-PT-final.pdf" }
-    ]
-  },
-
-  {
-    title: "Analyse matériaux - étude et sélection de matériaux pour un taxi volant (JO2024)",
-    subtitle: "Projet universitaire",
-    category: "Projet universitaire",
-    date: "2023",
-    role: "Projet universitaire, 5 étudiants",
-    description: `Projet universitaire réalisé dans le cadre de l'UV MQ17 (résistance des matériaux) en 2023.
-
-**Enjeux**:
-- Projet centré autour du projet de taxi volant VoloCity en conception pour les JO 2024
-- Réalisation d'une étude concernant les différents composants critiques du taxi volant (châssis, hélices, etc.)
-- Choix motivé de matériaux pour chaque composant en fonction de besoins techniques, commerciaux et environnementaux`,
-    tags: ["RDM", "Matériaux", "Analyse"],
-    cover: "images/volocity.jpeg"
-  },
-
-  {
-    title: "Analyse de sentiment en ligne face aux IA génératives - Data science",
-    subtitle: "Projet universitaire - UTC",
-    category: "Projet universitaire",
-    date: "2023",
-    role: "Projet de groupe, 4 étudiants",
-    description: `Projet réalisé dans le cadre de l'UV IC05 (Analyse critique des données numériques) en 2023.
-
-**Enjeux**
-- Quels sont les sentiments du public face aux nouvelles technologies d'IA génératives (ChatGPT, MidJourney)?
-- Comment collecter et traiter *éthiquement* des données issues du net de manière fiable et avec le minimum de biais?
-
-**Travaux réalisés**
-- Création d'un scraper Web pour Twitter/X
-- Collecte d'un grand nombre de posts discutant de l'IA 
-- Traitement des données collectées: suppression de faux positifs, extraction de mots-clés
-- Étude des mots-clés et sentiments extraits
-- Étude des sujets de discussion liés à l'IA`,
-    tags: ["R", "Python", "Data science", "Twitter", "X", "IA", "ChatGPT", "MidJourney"],
-    cover: "images/wordcloud.jpeg",
-    images: [
-      "images/graph.jpeg"
-    ],
-    files: [
-      { name: "Rapport", path: "files/Rapport-IC05-A23-ChatGPT-IA.pdf" }
+      { name: "Project report", path: "files/ARS_1_report.pdf" }
     ]
   },
 
@@ -222,32 +153,15 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
   },
 
   {
-    title: "Projet \"chaud-froid\": détection de balises BLE dissimulées à l'aide d'un smartphone",
-    subtitle: "Projet universitaire - UTC",
+    title: "Implémentation d'une boucle VSLAM",
+    subtitle: "Projet universitaire - UTC - Master 2",
     category: "Projet universitaire",
-    date: "2023",
-    role: "Projet de groupe, 2 étudiants",
-    description: `Projet réalisé dans le cadre de l'UV MI12 (systèmes embarqués) en 2023.
+    date: "2025",
+    role: "Projet universitaire",
+    description: `Projet réalisé dans le cadre de l'UV ARS3 (Technologies et algorithmes pour les communications dans les systèmes de systèmes) en Master 2.
 
-**Enjeux**:
-- Trouver une balise Bluetooth Low Energy (BLE) dissimulée auparavant à l'aide d'un smartphone
-
-**Travaux réalisés**
-- Création d'une application iOS
-- Utilisation de la loi de Friis pour estimer la distance smartphone-balise
-- Utilisation de marqueurs + ML pour positionner l'utilisateur dans une pièce
-- Utilisation de la bi/trilatération pour estimer la position de la balise
-- Création de diagrammes AADL, analyse WCET
-
-**Résultats**
-- Détection de la balise BLE dissimulée`,
-    cover: "images/Screenshot_10-12-2026_152338_.jpeg",
-    images: [
-      "images/Screenshot_10-12-2026_15233_.jpeg"
-    ],
-    files: [
-      { name: "Rapport", path: "files/Rapport-MI12-1.pdf" }
-    ]
+Projet consistant à réaliser via Python une boucle VSLAM simple utilisant des marqueurs ORB. Le dataset utilisé provient d'un système de caméras monoculaire. Le fonctionnement de l'algorithme est évalué qualitativement puis les résultats sont comparés au mouvement réel.`,
+    tags: ["Python", "ORB", "SIFT", "ML", "OpenCV", "Computer vision", "VSLAM", "SLAM", "RGB"]
   },
 
   {
@@ -456,116 +370,202 @@ Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumen
   },
 
   {
-    title: "Contrôle par consensus de formations multi-robots",
-    subtitle: "Projet universitaire - UTC - Master 2",
+    title: "Analyse de sentiment en ligne face aux IA génératives - Data science",
+    subtitle: "Projet universitaire - UTC",
     category: "Projet universitaire",
-    date: "2025",
-    role: "Groupe de 3 étudiants",
-    summary: "Projet réalisé dans le cadre d'un cours portant sur les stratégies de contrôle avancées.",
-    description: `**Enjeux principaux**
-- Développer une stratégie de contrôle collaborative pour un essaim composé de plusieurs robots
-- Simuler le système, vérifier la stabilité des lois de contrôle 
-- Evaluer l'influence de différents paramètres propres à la loi de contrôle sur la performance et la stabilité du système (gains, topologie de communication, nombre d'agents...)`,
-    tags: ["MATLAB", "Simulink", "Contrôle"],
-    cover: "images/sample_interface.png",
-    files: [
-      { name: "Project report", path: "files/ARS_1_report.pdf" }
-    ]
-  },
+    date: "2023",
+    role: "Projet de groupe, 4 étudiants",
+    description: `Projet réalisé dans le cadre de l'UV IC05 (Analyse critique des données numériques) en 2023.
 
-  {
-    title: "STAGE -- Navigation autonome et interaction avec un robot terrestre via la réalité mixte",
-    subtitle: "Heudiasyc -- CNRS/UTC UMR 7253",
-    category: "Pro",
-    date: "02/2026 - 08/2026",
-    role: "Projet réalisé en solo",
-    featured: true,
-    summary: "Projet de fin d'études: conception d'un prototype d'interaction homme-machine/homme-robot utilisant la réalité mixte.",
-    info: {
-      "Superviseur": "Jossue Carino Escobar"
-    },
-    description: `**NOTE**: article de journal/conférence en cours de réalisation
+**Enjeux**
+- Quels sont les sentiments du public face aux nouvelles technologies d'IA génératives (ChatGPT, MidJourney)?
+- Comment collecter et traiter *éthiquement* des données issues du net de manière fiable et avec le minimum de biais?
 
 **Travaux réalisés**
-- Conception et implémentation en autonomie d’un estimateur d’état 6DoF par fusion de capteurs (suivi optique, IMU, vitesse) à haute précision; développement et intégration de lois de commande et de la boucle de navigation
-- Conception full-stack d’une architecture logicielle modulaire et extensible pour système robotique, facilitant le remplacement de capteurs et de modules
-- Développement d’une chaîne perception–contrôle–jumeau numérique : pont robotique-XR bidirectionnel pour la téléopération et le suivi d’un robot via son jumeau numérique
-- Démo XR sous Unity (Apple Vision Pro) — suivi des mains et interaction gestuelle pour le contrôle du robot
-
-**Ce que j'ai appris**
-- Gérer un projet complexe
-- Mener une étude bibliographique pour mieux cerner une problématique finale
-- Prendre des décisions rapidement et en autonomie face à un projet dynamique
-- Concevoir une architecture modulaire pour assurer sa flexibilité future 
-- Répondre aux besoins dynamiques de mes collaborateurs
-- Devenir autonome sur un grand nombre de technologies différentes, rapidement
-- Communiquer et collaborer dans un environnement de laboratoire de recherche
-
-*Projet confidentiel: code, méthodes précises et résultats obtenus non disponibles*`,
-    tags: ["ROS2", "Python", "C++", "C#", "Unity", "VisionOS", "Polyspatial", "Ubuntu", "Git", "VSLAM", "Contrôle", "Robotique", "Navigation", "UKF", "Estimation d'état"],
-    cover: "images/XR_HMI.jpeg",
+- Création d'un scraper Web pour Twitter/X
+- Collecte d'un grand nombre de posts discutant de l'IA 
+- Traitement des données collectées: suppression de faux positifs, extraction de mots-clés
+- Étude des mots-clés et sentiments extraits
+- Étude des sujets de discussion liés à l'IA`,
+    tags: ["R", "Python", "Data science", "Twitter", "X", "IA", "ChatGPT", "MidJourney"],
+    cover: "images/wordcloud.jpeg",
     images: [
-      "images/XR_HMI.jpeg"
-    ]
-  },
-
-  {
-    title: "STAGE -- Développement d’un outil de calcul de prédimensionnement vibratoire",
-    subtitle: "LASA Paris",
-    category: "Pro",
-    date: "02/2024 - 08/2024",
-    role: "Stagiaire assistant ingénieur",
-    featured: true,
-    summary: "Stage niveau bac+3/4 réalisé au sein d'un bureau d'études en acoustique du bâtiment",
-    description: `**Mes missions**
-- Développement de modules de calcul (VBA/Python) pour un outil de pré-dimensionnement vibro-acoustique interne, appliqué au BTP
-- Assistance dans le cadre de travaux de dimensionnement: simulation de façade de bâtiment, de voirie
-- Participation à des campagnes de mesure vibro-acoustique sur site
-
-**Ce que j'ai appris**
-- La vie au sein d'un bureau d'études
-- Me coordonner avec une équipe technique dans la conception de modules de calcul
-- Exploiter des documentations existantes pour informer la création de modules de calcul
-- La prise de mesures en conditions réelles
-
-**NOTE**: rapport confidentiel`,
-    tags: ["Python", "VBA", "BTP", "Acoustique", "Vibration", "Mesures"],
-    cover: "images/sketchup.jpeg",
-    images: [
-      "images/mesures.jpeg"
-    ]
-  },
-
-  {
-    title: "STAGE -- Instrumentation et développement d’un système multi-capteurs de perception de l’environnement sur véhicule électrique",
-    subtitle: "Laboratoire pédagogique d’instrumentation de l’IUT d’Orsay",
-    category: "Pro",
-    date: "04/2022-07/2022",
-    role: "Projet en solo",
-    featured: true,
-    summary: "Projet de fin de DUT (3 mois, bac+2) réalisé autour d'une plateforme automobile de l'université (Renault Twizy)",
-    info: {
-      "Superviseur": "Sergio Rodriguez"
-    },
-    description: `**Mes missions**
-- Réaliser une étude des capteurs existants sur la plateforme automobile en vérifiant les résultats du projet étudiant précurseur à ce projet
-- Développer différentes chaînes de perception de l'environnement via la fusion de données multi-capteurs (RGBD/LIDAR) via le framework ROS
-- Calibration et validation des modules développés
-- Représentation de l'IUT d'Orsay au concours interuniversitaire **UTAC Challenge 2022** contre 9 autres écoles d'ingénieurs: **premier prix remporté** dans la catégorie "libre"
-
-**Ce que j'ai appris**
-- Gérer un projet complexe en autonomie
-- Exploiter de la documentation et de la littérature existante en fusion de données
-- Communiquer face à une audience, même sans préparation
-- Examiner et évaluer différentes modalités de fusion de données`,
-    tags: ["ROS", "Python", "UTAC", "LIDAR", "RGBD", "RTK", "EV", "Véhicule", "Data fusion", "Sensor fusion", "ML"],
-    cover: "images/IMG_20220512_085512.jpg",
-    images: [
-      { src: "images/IMG_20220512_182507.jpg", caption: "Premier prix UTAC" }
+      "images/graph.jpeg"
     ],
     files: [
-      { name: "Rapport", path: "files/Rapport-de-Stage-FINAL.pdf" }
+      { name: "Rapport", path: "files/Rapport-IC05-A23-ChatGPT-IA.pdf" }
     ]
+  },
+
+  {
+    title: "Projet \"chaud-froid\": détection de balises BLE dissimulées à l'aide d'un smartphone",
+    subtitle: "Projet universitaire - UTC",
+    category: "Projet universitaire",
+    date: "2023",
+    role: "Projet de groupe, 2 étudiants",
+    description: `Projet réalisé dans le cadre de l'UV MI12 (systèmes embarqués) en 2023.
+
+**Enjeux**:
+- Trouver une balise Bluetooth Low Energy (BLE) dissimulée auparavant à l'aide d'un smartphone
+
+**Travaux réalisés**
+- Création d'une application iOS
+- Utilisation de la loi de Friis pour estimer la distance smartphone-balise
+- Utilisation de marqueurs + ML pour positionner l'utilisateur dans une pièce
+- Utilisation de la bi/trilatération pour estimer la position de la balise
+- Création de diagrammes AADL, analyse WCET
+
+**Résultats**
+- Détection de la balise BLE dissimulée`,
+    cover: "images/Screenshot_10-12-2026_152338_.jpeg",
+    images: [
+      "images/Screenshot_10-12-2026_15233_.jpeg"
+    ],
+    files: [
+      { name: "Rapport", path: "files/Rapport-MI12-1.pdf" }
+    ]
+  },
+
+  {
+    title: "Analyse matériaux - étude et sélection de matériaux pour un taxi volant (JO2024)",
+    subtitle: "Projet universitaire",
+    category: "Projet universitaire",
+    date: "2023",
+    role: "Projet universitaire, 5 étudiants",
+    description: `Projet universitaire réalisé dans le cadre de l'UV MQ17 (résistance des matériaux) en 2023.
+
+**Enjeux**:
+- Projet centré autour du projet de taxi volant VoloCity en conception pour les JO 2024
+- Réalisation d'une étude concernant les différents composants critiques du taxi volant (châssis, hélices, etc.)
+- Choix motivé de matériaux pour chaque composant en fonction de besoins techniques, commerciaux et environnementaux`,
+    tags: ["RDM", "Matériaux", "Analyse"],
+    cover: "images/volocity.jpeg"
+  },
+
+  {
+    title: "Étude bibliographique - capteurs de l'environnement",
+    subtitle: "Projet étudiant",
+    category: "Projet universitaire",
+    date: "2022",
+    role: "Projet étudiant, 13 étudiants",
+    description: `Projet réalisé dans le cadre du semestre 3 de mon DUT MP à l'IUT d'Orsay.
+
+**Travaux réalisés:**
+- Réaliser une étude concernant le fonctionnement des caméras de type RGBD et LIDAR
+- Calibration/étalonnage des capteurs
+- Prise de mesures sur instruments en conditions réelles
+- Rédaction d'un rapport complet sur nos résultats.
+
+Dans le cadre de ce projet, j'ai agi en tant que cheffe d'équipe: 
+- Division du projet en tâches/sous-projets 
+- Définition de groupes de travail
+- Coordination entre les différents groupes 
+
+Ce projet m'a ouvert la porte à mon stage de fin de DUT portant sur l'instrumentation d'un véhicule électrique.`,
+    tags: ["Capteurs", "Métrologie", "RGBD", "LIDAR", "Véhicule"],
+    cover: "images/yoloML.jpeg",
+    images: [
+      { src: "images/RGBD.jpeg", caption: "Mesure avec caméra RGBD Intel" }
+    ]
+  },
+
+  {
+    title: "Conception d'un lanceur/catapulte de balles de ping-pong contrôlé par ordinateur",
+    subtitle: "Projet universitaire - DUT MP",
+    category: "Projet universitaire",
+    date: "2021",
+    role: "Projet étudiant, 2 étudiants",
+    description: `Projet réalisé dans le cadre de mon DUT MP à l'IUT d'Orsay.
+
+
+**Objectif**
+- Créer un système capable de lancer une balle de ping-pong
+- Contrôler ce lanceur à l'aide d'une carte Arduino
+- Approcher le problème avec une solution technique différente des projets des années passées
+- Gérer un projet sur un semestre
+ 
+**Travaux réalisés**
+- Étude des besoins mécaniques du projet
+- Impression 3D des pièces du système
+- Dimensionnement d'un embrayage à force centrifuge
+- Contrôle de servomoteurs à l'aide d'une carte Arduino
+- Démonstration du prototype`,
+    tags: ["CAO", "CAD", "SolidWorks", "Robotics", "Arduino", "C", "3D", "Mécanique"],
+    cover: "images/IMG_20210607_012835.jpg",
+    images: [
+      "images/Capture.PNG",
+      "images/embrayage.jpg"
+    ],
+    files: [
+      { name: "Poster", path: "files/Poster-PT-final.pdf" }
+    ]
+  },
+
+  {
+    title: "Étudiante Relais Santé",
+    subtitle: "ERS UTC",
+    category: "Projet personnel",
+    date: "2025-2026",
+    role: "ERS sur deux semestres",
+    description: `En tant qu'Étudiante Relais Santé à l'UTC, mes missions ont été les suivantes:
+- Gestion et réalisation de campagnes de communication sur la santé étudiante
+- Animation d'ateliers de sensibilisation à la santé étudiante
+- Coordination avec les pôles santé de l'université afin d'aider les étudiants dans le besoin
+
+**Problématiques**:
+- Santé mentale
+- Santé physique
+- Santé sexuelle
+- Nutrition
+- Addiction et réduction des risques
+- Sommeil
+- Stress
+- Sport
+- etc.`,
+    tags: ["Santé", "Communication", "Outreach", "Canva", "RDR", "ERS", "Santé mentale", "Santé physique"],
+    cover: "images/LogoERS_rouge-sans-fond-1024x1022.png"
+  },
+
+  {
+    title: "Projet d'émulateur Atari 2600",
+    subtitle: "En cours",
+    category: "Projet personnel",
+    date: "2022-",
+    info: {
+      "GitHub (courant)": "https://github.com/ProbablyEmma/A2600-emulator",
+      "GitHub (premier essai)": "https://github.com/ProbablyEmma/MAiMed-Emulator--Cpp-A2600-6502-emu-"
+    },
+    description: `Développement en C/C++ d'un émulateur pour l'Atari 2600.
+
+Projet actuellement en cours, j'y travaille quand j'en ai le temps.
+
+Premier essai en février 2022. Deuxième essai à la fin de l'été 2026, avec plus d'expérience en développement informatique. 
+
+**En cours**:
+- Programmation et test des instructions du CPU MOS 6502
+- Programmation et test de l'émulation de la mémoire et de ses abstractions
+- Prise de décisions concernant l'architecture souhaitée de l'émulateur
+
+**À faire**
+- Programmation et test de la puce TIA (audio + vidéo) 
+- Programmation et test du système de chargement des applications
+- Programmation et test de l'IO de la console et de l'émulateur
+- Programmation et test de l'application
+- Intégration des blocs logiciels`,
+    tags: ["C++", "6502", "Émulateur", "Atari", "Atari 2600", "MOS", "8 bit", "Rétro"],
+    cover: "images/Atari-2600-Wood-4Sw-Set.png"
+  },
+
+  {
+    title: "Communication scientifique en ligne",
+    category: "Projet personnel",
+    date: "2016-2020",
+    summary: "En construction",
+    description: `Communication en ligne sur des sujets liés à l'informatique, l'aérospatiale et l'architecture informatique.
+
+Accumulation de ~18 millions de vues sur cette période.
+
+DÉPÔT GITHUB PAGES EN COURS DE CONSTRUCTION`
   }
 
 ];

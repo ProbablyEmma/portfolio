@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Portfolio editor</title>
 <style>
 :root{--bg:#F3F5F9;--surface:#fff;--ink:#14213D;--muted:#5B667A;--line:#D9DEE8;--accent:#2F4BFF;--danger:#B3261E}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
-button,input,textarea{font:inherit;color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
 .bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;padding:.7rem 1.25rem;background:var(--ink);color:#fff}
 .bar strong{font-size:1.05rem;margin-right:auto}
 .bar a{color:#cfd7ff}
@@ -19,22 +21,33 @@ button,input,textarea{font:inherit;color:inherit}
 .btn:hover{background:#fff;color:var(--ink)}
 .btn.primary{background:var(--accent);border-color:var(--accent)}
 .btn.primary:hover{background:#fff;color:var(--accent)}
-.layout{display:grid;grid-template-columns:280px 1fr;gap:1.25rem;max-width:1200px;margin:1.25rem auto;padding:0 1.25rem}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:1.25rem;max-width:1200px;margin:1.25rem auto;padding:0 1.25rem}
 aside{align-self:start;position:sticky;top:4.5rem}
+.langsw{display:grid;grid-template-columns:1fr 1fr;margin-bottom:.75rem}
+.langsw button{padding:.45rem .5rem;border:1px solid var(--ink);background:var(--surface);cursor:pointer;font-weight:500;line-height:1.2}
+.langsw button small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.langsw button:first-child{border-radius:10px 0 0 10px}
+.langsw button:last-child{border-radius:0 10px 10px 0;border-left:0}
+.langsw button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.langsw button[aria-pressed="true"] small{color:#c9d1e3}
 .side-btns{display:grid;gap:.5rem;margin-bottom:.75rem}
 .add{padding:.55rem;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:500;cursor:pointer}
 .add:hover{background:#1f36d4}
-#list{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;max-height:65vh;overflow:auto}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;max-height:60vh;overflow:auto}
 .item{width:100%;text-align:left;padding:.55rem .75rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}
 .item:hover{border-color:var(--ink)}
 .item[aria-current="true"]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
 .item b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item b.untitled{font-style:italic;color:var(--muted)}
 .item small{color:var(--muted)}
+details.todo{margin-top:.75rem;border:1px dashed var(--line);border-radius:8px;padding:.5rem .6rem;background:var(--surface)}
+details.todo summary{cursor:pointer;font-weight:500}
+details.todo ul{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.3rem;max-height:30vh;overflow:auto}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.5rem}
 .panel h2{margin:0 0 .25rem;font-size:1.4rem}
 .panel h3{margin:1.75rem 0 .6rem;font-size:1rem;padding-top:1rem;border-top:1px solid var(--line)}
 .tools{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 0}
-.ghost{padding:.3rem .7rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;white-space:nowrap}
+.ghost{min-height:40px;padding:.3rem .7rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;white-space:nowrap}
 .ghost:hover{border-color:var(--ink)}
 .ghost.danger{color:var(--danger)}
 .ghost.danger:hover{border-color:var(--danger)}
@@ -43,18 +56,34 @@ aside{align-self:start;position:sticky;top:4.5rem}
 .fld.wide{grid-column:1/-1}
 .fld>span{font-weight:500;font-size:.92rem}
 .fld small,.hint{color:var(--muted);font-size:.85rem}
-input[type=text],input:not([type]),textarea{width:100%;padding:.5rem .65rem;border:1px solid var(--line);border-radius:8px;background:#fff}
+input[type=text],input[type=password],input:not([type]),textarea,select{width:100%;font-size:16px;min-height:42px;padding:.5rem .65rem;border:1px solid var(--line);border-radius:8px;background:#fff}
 textarea{resize:vertical;font-family:inherit}
-.check{display:flex;align-items:center;gap:.5rem;margin-top:1.4rem}
+.check{display:flex;align-items:center;gap:.5rem;margin-top:.4rem}
+.checks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.2rem 1.5rem}
 .rows{display:grid;gap:.5rem}
 .row{display:flex;gap:.5rem;align-items:center}
 .row input:first-child{flex:1}
 .row input:nth-child(2){flex:2}
 .pickline{display:flex;gap:.5rem}
 .empty-state{text-align:center;color:var(--muted);padding:3rem 1rem}
-#toast{position:fixed;left:50%;bottom:1.25rem;transform:translateX(-50%);max-width:min(560px,92vw);background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}
+.mobile-only{display:none}
+#panel{scroll-margin-top:3.5rem}
+#toast{position:fixed;left:50%;bottom:1.25rem;transform:translateX(-50%);max-width:min(560px,92vw);background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
 #toast.show{opacity:1}
-@media (max-width:820px){.layout{grid-template-columns:1fr}aside{position:static}#list{max-height:220px}.grid2{grid-template-columns:1fr}.row{flex-wrap:wrap}.row input{flex:1 1 100%!important}}
+dialog{border:0;border-radius:14px;padding:1.5rem;width:min(520px,calc(100% - 1.5rem));color:var(--ink)}
+dialog::backdrop{background:rgba(20,33,61,.6)}
+dialog h2{margin:0 0 .5rem}
+dialog .fld{margin-top:.8rem}
+dialog .actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+dialog .btn{border-color:var(--ink);color:var(--ink)}
+dialog .btn:hover{background:var(--ink);color:#fff}
+dialog .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:820px){
+  .layout{grid-template-columns:1fr;padding:0 .75rem}
+  aside{position:static}#list{max-height:220px}
+  .grid2{grid-template-columns:1fr}.row{flex-wrap:wrap}.row input{flex:1 1 100%!important}
+  .mobile-only{display:inline-block}.bar{padding:.55rem .8rem}#status{order:5;flex-basis:100%}.panel{padding:1rem}
+}
 </style>
 </head>
 <body>
@@ -62,48 +91,75 @@ textarea{resize:vertical;font-family:inherit}
   <strong>Portfolio editor</strong>
   <span id="status">Loading…</span>
   <a href="index.html" target="_blank" rel="noopener">View site</a>
-  <button type="button" class="btn" id="open" title="Pick your portfolio folder so Save and Choose file can write straight into it (Chrome or Edge)">Open portfolio folder</button>
+  <button type="button" class="btn" id="gh">GitHub</button>
+  <button type="button" class="btn" id="open" title="Pick content.js or content-en.js so Save can write straight to it (Chrome or Edge)">Open file</button>
   <button type="button" class="btn" id="copy">Copy code</button>
   <button type="button" class="btn primary" id="save">Save</button>
 </div>
 
 <div class="layout">
   <aside>
+    <div class="langsw" role="group" aria-label="Language being edited">
+      <button type="button" data-l="main" aria-pressed="true">Français<small>content.js</small></button>
+      <button type="button" data-l="alt" aria-pressed="false">English<small>content-en.js</small></button>
+    </div>
     <div class="side-btns">
       <button type="button" class="add" id="addp">+ Add project</button>
       <button type="button" class="item" id="site-btn"><b>Site settings</b><small>Name, photo, tagline, links</small></button>
     </div>
     <ul id="list" aria-label="Projects"></ul>
+    <div id="todo"></div>
   </aside>
   <main class="panel" id="panel"></main>
 </div>
+
+<dialog id="ghdlg" aria-labelledby="ghtitle">
+  <h2 id="ghtitle">Connect to GitHub</h2>
+  <p class="hint">Lets the editor publish changes and upload images straight to your repository, so you can do everything from your phone. The token is stored only in this browser.</p>
+  <label class="fld"><span>Repository</span><input id="gh-repo" placeholder="your-username/your-username.github.io" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+  <label class="fld"><span>Branch</span><input id="gh-branch" value="main" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+  <label class="fld"><span>Access token</span><input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_…">
+    <small>Create one at <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>. Choose “Only select repositories” (just this one) and set <b>Contents</b> to Read and write.</small></label>
+  <div class="actions"><button type="button" class="btn primary" id="gh-connect">Connect</button><button type="button" class="btn" id="gh-disc">Disconnect</button><button type="button" class="btn" id="gh-cancel">Cancel</button></div>
+</dialog>
 <div id="toast" role="status"></div>
 
 <script src="content.js"></script>
+<script src="content-en.js"></script>
 <script>
 (function () {
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const KNOWN_P = ["title","subtitle","id","category","date","role","featured","summary","info","description","tags","cover","images","links","files"];
+  const KNOWN_P = ["like","title","subtitle","id","category","date","role","featured","hidden","summary","info","description","tags","cover","images","links","files"];
   const KNOWN_S = ["name","photo","tagline","links","footer"];
   const EMPTY_ROW = {
     images: () => ({ src: "", caption: "" }), links: () => ({ label: "", url: "" }),
     files: () => ({ name: "", path: "" }), info: () => ({ k: "", v: "" })
   };
 
-  let site = null, projects = [], sel = "site", dirty = false, dirHandle = null;
+  // main = French (content.js), alt = English (content-en.js)
+  const D = {
+    main: { file: "content.js", label: "FR", site: null, projects: [], dirty: false, handle: null, sha: null },
+    alt:  { file: "content-en.js", label: "EN", site: null, projects: [], dirty: false, handle: null, sha: null }
+  };
+  let L = "main", sel = "site";
+  let gh = { repo: "", branch: "main", token: "" };
+  const isAlt = () => L === "alt";
+  const S = () => D[L];
+  const cur = () => (sel === "site" ? S().site : S().projects[sel]);
+  const anyDirty = () => D.main.dirty || D.alt.dirty;
 
-  /* ---------- load: convert content.js data into editable form ---------- */
-  function extras(obj, known) {
-    const x = {}; Object.keys(obj).forEach((k) => { if (!known.includes(k)) x[k] = obj[k]; }); return x;
-  }
-  function toEdP(p) {
+  /* ---------- load: convert content files into editable form ---------- */
+  const extras = (obj, known) => { const x = {}; Object.keys(obj).forEach((k) => { if (!known.includes(k)) x[k] = obj[k]; }); return x; };
+  const tri = (v) => (v === true ? "yes" : v === false ? "no" : "");
+  function toEdP(p, alt) {
     return {
-      title: p.title || "", subtitle: p.subtitle || "", id: p.id || "", category: p.category || "",
-      date: p.date || "", role: p.role || "", featured: !!p.featured, summary: p.summary || "",
-      description: p.description || "", tags: (p.tags || []).join(", "), cover: p.cover || "",
+      like: p.like || "", title: p.title || "", subtitle: p.subtitle || "", id: p.id || "", category: p.category || "",
+      date: p.date || "", role: p.role || "",
+      featured: alt ? tri(p.featured) : !!p.featured, hidden: alt ? tri(p.hidden) : !!p.hidden,
+      summary: p.summary || "", description: p.description || "", tags: (p.tags || []).join(", "), cover: p.cover || "",
       info: Object.keys(p.info || {}).map((k) => ({ k, v: p.info[k] })),
       images: (p.images || []).map((i) => typeof i === "string" ? { src: i, caption: "" } : { src: i.src || "", caption: i.caption || "" }),
       links: (p.links || []).map((l) => ({ label: l.label || "", url: l.url || "" })),
@@ -111,36 +167,40 @@ textarea{resize:vertical;font-family:inherit}
       _extra: extras(p, KNOWN_P)
     };
   }
-  function toEdS(s) {
-    return { name: s.name || "", photo: s.photo || "", tagline: s.tagline || "", footer: s.footer || "",
-      links: (s.links || []).map((l) => ({ label: l.label || "", url: l.url || "" })), _extra: extras(s, KNOWN_S) };
-  }
-  function adopt(S, P) {
-    site = toEdS(S || {}); projects = (P || []).map(toEdP);
-    sel = "site"; dirty = false; renderAll(); setStatus();
+  const toEdS = (s) => ({ name: s.name || "", photo: s.photo || "", tagline: s.tagline || "", footer: s.footer || "",
+    links: (s.links || []).map((l) => ({ label: l.label || "", url: l.url || "" })), _extra: extras(s, KNOWN_S) });
+
+  function adopt(kind, Sx, Px) {
+    const d = D[kind];
+    d.site = toEdS(Sx || {}); d.projects = (Px || []).map((p) => toEdP(p, kind === "alt")); d.dirty = false;
+    if (kind === L) sel = "site";
+    renderAll(); setStatus();
   }
 
-  /* ---------- save: turn the editable data back into content.js text ---------- */
+  /* ---------- save: turn editable data back into file text ---------- */
   const q = (s) => JSON.stringify(String(s));
   const tpl = (s) => "`" + String(s).replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${") + "`";
   const str = (s) => (/\n/.test(s) ? tpl(s) : q(s));
   const key = (k) => (/^[A-Za-z_$][\w$]*$/.test(k) ? k : q(k));
-  const filled = (a) => a.filter((r) => Object.values(r).some((v) => String(v).trim()));
+  const serList = (items, ind, fn) => "[\n" + items.map((i) => ind + "  " + fn(i)).join(",\n") + "\n" + ind + "]";
+  const serLinks = (a, ind) => serList(a.filter((l) => l.url.trim()), ind, (l) => "{ label: " + q(l.label.trim()) + ", url: " + q(l.url.trim()) + " }");
 
-  function serList(items, ind, fn) {
-    return "[\n" + items.map((i) => ind + "  " + fn(i)).join(",\n") + "\n" + ind + "]";
-  }
-  const serLinks = (a, ind) => serList(filled(a), ind, (l) => "{ label: " + q(l.label.trim()) + ", url: " + q(l.url.trim()) + " }");
-
-  function serP(e) {
-    const L = [], add = (k, v) => L.push("    " + k + ": " + v);
-    add("title", str(e.title.trim()));
+  function serP(e, alt) {
+    const Ls = [], add = (k, v) => Ls.push("    " + k + ": " + v);
+    if (alt && e.like.trim()) add("like", str(e.like.trim()));
+    if (!alt || e.title.trim()) add("title", str(e.title.trim()));
     if (e.subtitle.trim()) add("subtitle", str(e.subtitle.trim()));
     if (e.id.trim()) add("id", q(e.id.trim()));
-    add("category", str(e.category.trim()));
+    if (!alt || e.category.trim()) add("category", str(e.category.trim()));
     if (e.date.trim()) add("date", q(e.date.trim()));
     if (e.role.trim()) add("role", str(e.role.trim()));
-    if (e.featured) add("featured", "true");
+    if (alt) {
+      if (e.featured === "yes") add("featured", "true"); else if (e.featured === "no") add("featured", "false");
+      if (e.hidden === "yes") add("hidden", "true"); else if (e.hidden === "no") add("hidden", "false");
+    } else {
+      if (e.featured) add("featured", "true");
+      if (e.hidden) add("hidden", "true");
+    }
     if (e.summary.trim()) add("summary", str(e.summary.trim()));
     const info = e.info.filter((r) => r.k.trim());
     if (info.length) add("info", "{\n" + info.map((r) => "      " + q(r.k.trim()) + ": " + str(r.v)).join(",\n") + "\n    }");
@@ -151,57 +211,85 @@ textarea{resize:vertical;font-family:inherit}
     const im = e.images.filter((i) => i.src.trim());
     if (im.length) add("images", serList(im, "    ", (i) => i.caption.trim()
       ? "{ src: " + q(i.src.trim()) + ", caption: " + q(i.caption.trim()) + " }" : q(i.src.trim())));
-    if (e.links.some((l) => l.url.trim())) add("links", serLinks(e.links.filter((l) => l.url.trim()), "    "));
+    if (e.links.some((l) => l.url.trim())) add("links", serLinks(e.links, "    "));
     const fl = e.files.filter((f) => f.path.trim());
     if (fl.length) add("files", serList(fl, "    ", (f) => "{ name: " + q((f.name || f.path).trim()) + ", path: " + q(f.path.trim()) + " }"));
     Object.keys(e._extra).forEach((k) => add(key(k), JSON.stringify(e._extra[k])));
-    return "  {\n" + L.join(",\n") + "\n  }";
+    return "  {\n" + Ls.join(",\n") + "\n  }";
   }
 
-  function serialize() {
-    const S = [
-      "  name: " + str(site.name),
-      "  photo: " + q(site.photo.trim()),
-      "  tagline: " + str(site.tagline.trim()),
-      "  links: " + serLinks(site.links.filter((l) => l.url.trim()), "  "),
-      "  footer: " + str(site.footer)
-    ];
-    Object.keys(site._extra).forEach((k) => S.push("  " + key(k) + ": " + JSON.stringify(site._extra[k])));
-    return "/* Written by editor.html. You can still edit this file by hand if you prefer.\n   Full instructions are in README.md. */\n\n" +
-      "const SITE = {\n" + S.join(",\n") + "\n};\n\n" +
-      "const PROJECTS = [\n\n" + projects.map(serP).join(",\n\n") + "\n\n];\n";
+  function serialize(kind) {
+    const d = D[kind], s = d.site, alt = kind === "alt", Sl = [];
+    if (!alt || s.name.trim()) Sl.push("  name: " + str(alt ? s.name.trim() : s.name));
+    if (!alt || s.photo.trim()) Sl.push("  photo: " + q(s.photo.trim()));
+    if (!alt || s.tagline.trim()) Sl.push("  tagline: " + str(s.tagline.trim()));
+    if (!alt || s.links.some((l) => l.url.trim())) Sl.push("  links: " + serLinks(s.links, "  "));
+    if (!alt || s.footer.trim()) Sl.push("  footer: " + str(s.footer));
+    Object.keys(s._extra).forEach((k) => Sl.push("  " + key(k) + ": " + JSON.stringify(s._extra[k])));
+    const head = alt
+      ? "/* English version, written by editor.html. Anything left out here is copied from the French content.js. */\n\n"
+      : "/* Written by editor.html. You can still edit this file by hand if you prefer.\n   Full instructions are in README.md. */\n\n";
+    return head + "const " + (alt ? "SITE_EN" : "SITE") + " = {\n" + Sl.join(",\n") + (Sl.length ? "\n" : "") + "};\n\n" +
+      "const " + (alt ? "PROJECTS_EN" : "PROJECTS") + " = [\n\n" + d.projects.map((p) => serP(p, alt)).join(",\n\n") + "\n\n];\n";
   }
 
   /* ---------- rendering ---------- */
-  const cur = () => (sel === "site" ? site : projects[sel]);
+  function dirtyNames() { return ["main", "alt"].filter((k) => D[k].dirty).map((k) => D[k].label).join(" + "); }
   function setStatus(msg) {
     const s = $("#status");
-    s.className = dirty ? "dirty" : "";
-    s.textContent = msg || (dirty ? "Unsaved changes" : (dirHandle ? "Connected to folder “" + dirHandle.name + "”" : "No changes yet"));
+    s.className = anyDirty() ? "dirty" : "";
+    s.textContent = msg || (anyDirty() ? "Unsaved changes (" + dirtyNames() + ")" : (gh.token ? "Connected to " + gh.repo : "No changes yet"));
   }
-  function setDirty() { if (!dirty) { dirty = true; setStatus(); } }
+  function setDirty() { S().dirty = true; setStatus(); }
   let tt; function toast(m) {
     const t = $("#toast"); t.textContent = m; t.classList.add("show");
-    clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 4500);
+    clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 5000);
+  }
+
+  const parentOf = (e) => (isAlt() && e && e.like ? D.main.projects.find((p) => p.title === e.like) : null);
+  function fb(f) { // what an empty English field falls back to
+    if (!isAlt()) return "";
+    const v = sel === "site" ? D.main.site[f] : (parentOf(cur()) || {})[f];
+    return typeof v === "string" ? v.replace(/\s+/g, " ").slice(0, 120) : "";
   }
 
   function renderList() {
     $("#site-btn").setAttribute("aria-current", sel === "site");
-    $("#list").innerHTML = projects.map((p, i) =>
-      '<li><button type="button" class="item" data-sel="' + i + '" aria-current="' + (sel === i) + '"><b>' +
-      esc(p.title || "(untitled)") + "</b><small>" + esc(p.category || "no category") + (p.featured ? " · featured" : "") + "</small></button></li>").join("");
+    document.querySelectorAll(".langsw button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === L));
+    const alt = isAlt();
+    $("#list").innerHTML = S().projects.map((p, i) => {
+      const pa = alt ? parentOf(p) : null;
+      const label = p.title || (alt ? "(" + (pa ? pa.title : "untitled") + ")" : "(untitled)");
+      const cat = p.category || (pa && pa.category) || "no category";
+      const flags = (alt ? p.featured === "yes" : p.featured) ? " · featured" : "";
+      const hid = (alt ? p.hidden === "yes" : p.hidden) ? " · hidden" : "";
+      return '<li><button type="button" class="item" data-sel="' + i + '" aria-current="' + (sel === i) + '"><b' + (p.title ? "" : ' class="untitled"') + ">" +
+        esc(label) + "</b><small>" + esc(cat) + flags + hid + "</small></button></li>";
+    }).join("");
+    if (alt) {
+      const used = new Set(D.alt.projects.map((p) => p.like).filter(Boolean));
+      const todo = D.main.projects.map((p, i) => ({ p, i })).filter((x) => x.p.title && !used.has(x.p.title));
+      $("#todo").innerHTML = todo.length
+        ? '<details class="todo"><summary>Not translated yet (' + todo.length + ")</summary><ul>" +
+          todo.map((x) => '<li><button type="button" class="item" data-act="translate" data-main="' + x.i + '"><b>' + esc(x.p.title) + "</b><small>Tap to start the English version</small></button></li>").join("") + "</ul></details>"
+        : "";
+    } else $("#todo").innerHTML = "";
   }
 
   const fld = (label, f, o = {}) => {
-    const v = esc(cur()[f]);
+    const c = cur(), v = esc(c[f]), ph = esc(fb(f) || o.ph || "");
     const control = o.area
-      ? '<textarea data-f="' + f + '" rows="' + (o.rows || 4) + '" placeholder="' + esc(o.ph || "") + '">' + v + "</textarea>"
-      : '<input data-f="' + f + '" value="' + v + '" placeholder="' + esc(o.ph || "") + '"' + (o.list ? ' list="' + o.list + '"' : "") + ">";
+      ? '<textarea data-f="' + f + '" rows="' + (o.rows || 4) + '" placeholder="' + ph + '">' + v + "</textarea>"
+      : '<input data-f="' + f + '" value="' + v + '" placeholder="' + ph + '"' + (o.list ? ' list="' + o.list + '"' : "") + ">";
     return '<label class="fld' + (o.wide ? " wide" : "") + '"><span>' + label + "</span>" + control + (o.hint ? "<small>" + o.hint + "</small>" : "") + "</label>";
   };
   const pickField = (label, f, dir, ph, hint) =>
-    '<div class="fld wide"><span>' + label + '</span><div class="pickline"><input data-f="' + f + '" value="' + esc(cur()[f]) + '" placeholder="' + esc(ph) + '" aria-label="' + label + '">' +
+    '<div class="fld wide"><span>' + label + '</span><div class="pickline"><input data-f="' + f + '" value="' + esc(cur()[f]) + '" placeholder="' + esc(fb(f) || ph) + '" aria-label="' + label + '">' +
     '<button type="button" class="ghost" data-act="pickf" data-f="' + f + '" data-dir="' + dir + '">Choose file…</button></div>' + (hint ? "<small>" + hint + "</small>" : "") + "</div>";
+  const triField = (label, f) => {
+    const v = cur()[f];
+    return '<label class="fld"><span>' + label + '</span><select data-f="' + f + '"><option value="">Same as the French version</option><option value="yes"' + (v === "yes" ? " selected" : "") + '>Yes</option><option value="no"' + (v === "no" ? " selected" : "") + ">No</option></select></label>";
+  };
 
   function rows(arr, cols, addLabel, pick) {
     const a = cur()[arr];
@@ -211,44 +299,56 @@ textarea{resize:vertical;font-family:inherit}
       '<button type="button" class="ghost danger" data-act="delrow" data-arr="' + arr + '" data-i="' + i + '">Remove</button></div>').join("") +
       '<div><button type="button" class="ghost" data-act="addrow" data-arr="' + arr + '">' + addLabel + "</button></div></div>";
   }
+  const same = () => (isAlt() ? '<p class="hint">Leave empty to use the French version’s.</p>' : "");
+  const topBtn = '<button type="button" class="ghost mobile-only" data-act="top">← All projects</button>';
 
   function renderPanel() {
     const p = $("#panel"), c = cur();
     if (sel === "site") {
-      p.innerHTML = "<h2>Site settings</h2><p class=\"hint\">The header of your page.</p>" +
+      p.innerHTML = topBtn + "<h2>Site settings" + (isAlt() ? " (English)" : "") + "</h2>" +
+        '<p class="hint">The header of your page.' + (isAlt() ? " Anything left empty is copied from the French version." : "") + "</p>" +
         '<div class="grid2" style="margin-top:1rem">' + fld("Your name", "name", { wide: true }) +
         pickField("Photo", "photo", "images/", "images/me.jpg", "Square photos work best. Leave empty for no photo.") +
-        fld("Tagline", "tagline", { area: true, rows: 3, wide: true, hint: "Press Enter for a new line." }) +
+        fld("Tagline", "tagline", { area: true, rows: 5, wide: true, hint: "Press Enter for a new line. Start a line with “- ” for a bullet." }) +
         fld("Footer text", "footer", { wide: true }) + "</div>" +
-        "<h3>Buttons under your name</h3>" + rows("links", [{ k: "label", ph: "Label (e.g. GitHub)" }, { k: "url", ph: "https://… or mailto:… or files/cv.pdf" }], "+ Add button");
+        "<h3>Buttons under your name</h3>" + same() + rows("links", [{ k: "label", ph: "Label (e.g. GitHub)" }, { k: "url", ph: "https://… or mailto:… or files/cv.pdf" }], "+ Add button");
       return;
     }
     if (!c) { p.innerHTML = '<div class="empty-state">Pick a project on the left, or click “Add project”.</div>'; return; }
-    const cats = [...new Set(projects.map((x) => x.category.trim()).filter(Boolean))];
-    p.innerHTML = "<h2>" + esc(c.title || "Untitled project") + "</h2>" +
+    const alt = isAlt(), pa = parentOf(c);
+    const cats = [...new Set(S().projects.map((x) => x.category.trim()).filter(Boolean))];
+    const title = c.title || (pa ? pa.title : "") || "Untitled project";
+    const likeSel = alt
+      ? '<label class="fld wide" style="margin-top:1.25rem"><span>Based on (French project)</span><select data-f="like"><option value="">None: a fully separate project</option>' +
+        D.main.projects.map((x) => '<option value="' + esc(x.title) + '"' + (x.title === c.like ? " selected" : "") + ">" + esc(x.title) + "</option>").join("") +
+        "</select><small>Anything you leave empty below is copied from this French project (photos, files, dates, tags…).</small></label>" : "";
+    p.innerHTML = topBtn + "<h2>" + esc(title) + "</h2>" +
       '<div class="tools"><button type="button" class="ghost" data-act="up">Move up</button><button type="button" class="ghost" data-act="down">Move down</button>' +
       '<button type="button" class="ghost" data-act="dup">Duplicate</button><button type="button" class="ghost danger" data-act="delp">Delete project</button></div>' +
-      '<datalist id="cats">' + cats.map((x) => '<option value="' + esc(x) + '">').join("") + "</datalist>" +
+      likeSel + '<datalist id="cats">' + cats.map((x) => '<option value="' + esc(x) + '">').join("") + "</datalist>" +
       '<div class="grid2" style="margin-top:1.25rem">' +
         fld("Title", "title", { wide: true }) +
         fld("Subtitle", "subtitle", { ph: "e.g. company name", hint: "Shows under the title. Optional." }) +
         fld("Category", "category", { list: "cats", hint: "A new name creates a new filter button." }) +
-        fld("Date", "date", { ph: "2025-06 to 2025-08", hint: "YYYY-MM, or a range: <i>2025-06 to 2025-08</i> or <i>2025-06 to present</i>." }) +
+        fld("Date", "date", { ph: "2025-06 to 2025-08", hint: "Any text works (2025, 02/2026 - 08/2026, 2022-). For sorting use YYYY-MM or ranges like <i>2025-06 to present</i>." }) +
         fld("Role", "role", { ph: "e.g. Team of 4, backend lead", hint: "Optional." }) +
-        '<label class="check"><input type="checkbox" data-f="featured"' + (c.featured ? " checked" : "") + "> Featured (shown first)</label>" +
-        fld("Short summary", "summary", { wide: true, hint: "One sentence, shown on the card." }) +
+        '<div class="checks">' + (alt
+          ? triField("Featured", "featured") + triField("Hidden by default", "hidden")
+          : '<label class="check"><input type="checkbox" data-f="featured"' + (c.featured ? " checked" : "") + "> Featured (shown first)</label>" +
+            '<label class="check"><input type="checkbox" data-f="hidden"' + (c.hidden ? " checked" : "") + "> Hide by default (visitors reveal it with “Show more projects”)</label>") + "</div>" +
+        fld("Short summary", "summary", { wide: true, hint: "One sentence, shown on the card. If empty, the first line of the description is used." }) +
       "</div>" +
-      "<h3>Extra details</h3><p class=\"hint\">Add anything you like: Company, Location, Duration, Grade, Supervisor…</p>" +
+      "<h3>Extra details</h3><p class=\"hint\">Add anything you like: Company, Location, Duration, Grade, Supervisor…</p>" + same() +
       rows("info", [{ k: "k", ph: "Label (e.g. Location)" }, { k: "v", ph: "Value (e.g. London, UK)" }], "+ Add detail") +
       "<h3>Description</h3>" +
       '<div class="grid2">' + fld("Full description", "description", { area: true, rows: 9, wide: true,
-        hint: "Blank line = new paragraph. Start a line with “- ” for a bullet. **bold** and [text](https://url) work." }) +
+        hint: "Blank line = new paragraph. Start a line with “- ” for a bullet. **bold**, *italic* and [text](https://url) work." }) +
         fld("Tags", "tags", { wide: true, ph: "Python, SQL, Teamwork", hint: "Separate with commas." }) + "</div>" +
-      "<h3>Images</h3><div class=\"grid2\">" + pickField("Cover image (card thumbnail)", "cover", "images/", "images/my-project-cover.png", "Optional. If empty, the first gallery image is used.") + "</div>" +
-      '<p class="hint" style="margin:1rem 0 .5rem">Gallery images (shown in the project view):</p>' +
+      "<h3>Images</h3><div class=\"grid2\">" + pickField("Cover image (card thumbnail, also the first picture when opened)", "cover", "images/", "images/my-project-cover.png", "Optional. If empty, the first gallery image is used.") + "</div>" +
+      '<p class="hint" style="margin:1rem 0 .5rem">More pictures (shown after the cover when the project is opened):</p>' + same() +
       rows("images", [{ k: "src", ph: "images/screenshot.png" }, { k: "caption", ph: "Caption (optional)" }], "+ Add image", { k: "src", dir: "images/" }) +
-      "<h3>Links</h3>" + rows("links", [{ k: "label", ph: "Label (e.g. Source code)" }, { k: "url", ph: "https://…" }], "+ Add link") +
-      "<h3>Downloadable files</h3>" + rows("files", [{ k: "name", ph: "Name (e.g. Project report)" }, { k: "path", ph: "files/report.pdf" }], "+ Add file", { k: "path", dir: "files/" });
+      "<h3>Links</h3>" + same() + rows("links", [{ k: "label", ph: "Label (e.g. Source code)" }, { k: "url", ph: "https://…" }], "+ Add link") +
+      "<h3>Downloadable files</h3>" + same() + rows("files", [{ k: "name", ph: "Name (e.g. Project report)" }, { k: "path", ph: "files/report.pdf" }], "+ Add file", { k: "path", dir: "files/" });
   }
 
   function renderAll() { renderList(); renderPanel(); }
@@ -258,169 +358,247 @@ textarea{resize:vertical;font-family:inherit}
     const t = e.target, c = cur(); if (!c) return;
     if (t.dataset.f) {
       c[t.dataset.f] = t.type === "checkbox" ? t.checked : t.value;
-      if (sel !== "site" && ["title", "category", "featured"].includes(t.dataset.f)) renderList();
+      if (sel !== "site" && ["title", "category", "featured", "hidden", "like"].includes(t.dataset.f)) renderList();
+      if (t.dataset.f === "like") renderPanel();
       setDirty();
     } else if (t.dataset.arr) {
       c[t.dataset.arr][+t.dataset.i][t.dataset.k] = t.value; setDirty();
     }
   });
 
-  const cleanName = (n) => n.trim().replace(/\s+/g, "-").replace(/[^A-Za-z0-9._-]/g, "");
+  /* ---------- GitHub connection (publish + upload from any device) ---------- */
+  const API = "https://api.github.com";
+  const ghFetch = (path, opts = {}) => fetch(API + path, Object.assign({}, opts, {
+    headers: Object.assign({ Accept: "application/vnd.github+json", Authorization: "Bearer " + gh.token, "X-GitHub-Api-Version": "2022-11-28" }, opts.headers || {})
+  }));
+  const contentsUrl = (path) => "/repos/" + gh.repo + "/contents/" + path.split("/").map(encodeURIComponent).join("/");
+  const textToB64 = (t) => { let bin = ""; new TextEncoder().encode(t).forEach((b) => (bin += String.fromCharCode(b))); return btoa(bin); };
+  const b64ToText = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
+  const blobToB64 = (blob) => new Promise((res, rej) => {
+    const f = new FileReader(); f.onload = () => res(String(f.result).split(",")[1]); f.onerror = () => rej(f.error); f.readAsDataURL(blob);
+  });
+  const cleanName = (n) => n.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") || "file";
 
-  async function ensureAccess(h) {
-    const o = { mode: "readwrite" };
-    if ((await h.queryPermission(o)) === "granted") return true;
-    return (await h.requestPermission(o)) === "granted";
+  async function errMsg(r) {
+    if (r.status === 401) return "GitHub rejected the token (wrong or expired). Reconnect with a new one.";
+    if (r.status === 403) return "The token doesn't have permission. It needs Contents: Read and write on this repository (or you hit a rate limit; try again soon).";
+    if (r.status === 404) return "Repository or file not found. Check the repository name, and that the token covers this repository.";
+    if (r.status === 409 || r.status === 422) return "The file changed on GitHub since you loaded it. Reload this page and try again.";
+    return "GitHub error " + r.status;
   }
 
-  async function copyIntoFolder(file, dir) {
-    const name = cleanName(file.name);
-    if (!name) throw new Error("bad file name");
-    const sub = await dirHandle.getDirectoryHandle(dir.replace("/", ""), { create: true });
-    let exists = true;
-    try { await sub.getFileHandle(name); } catch (e) { exists = false; }
-    if (exists && !confirm("“" + dir + name + "” already exists in your folder. Replace it?")) return null;
-    const fh = await sub.getFileHandle(name, { create: true });
-    const ws = await fh.createWritable(); await ws.write(file); await ws.close();
-    return dir + name;
+  function parse(text) {
+    try {
+      // The inner function shadows any SITE/PROJECTS already loaded on this page.
+      const r = new Function("SITE", "SITE_EN", "PROJECTS", "PROJECTS_EN",
+        "return (function(){" + text + "\n;return { A: typeof SITE_EN !== 'undefined' ? SITE_EN : null, B: typeof PROJECTS_EN !== 'undefined' ? PROJECTS_EN : null, S: typeof SITE !== 'undefined' ? SITE : null, P: typeof PROJECTS !== 'undefined' ? PROJECTS : null };})()")();
+      if (r.A && Array.isArray(r.B)) return { kind: "alt", S: r.A, P: r.B };
+      if (r.S && Array.isArray(r.P)) return { kind: "main", S: r.S, P: r.P };
+      throw new Error("missing SITE or PROJECTS");
+    } catch (err) { toast("Couldn't read that file: " + err.message); return null; }
+  }
+
+  async function ghLoadAll(force) {
+    for (const kind of ["main", "alt"]) {
+      const d = D[kind];
+      const r = await ghFetch(contentsUrl(d.file) + "?ref=" + encodeURIComponent(gh.branch), { cache: "no-store" });
+      if (r.status === 404 && kind === "alt") { d.sha = null; if (force || !d.dirty) adopt("alt", {}, []); continue; }
+      if (!r.ok) throw new Error(await errMsg(r));
+      const j = await r.json(); d.sha = j.sha;
+      if (d.dirty && !force) continue;
+      const res = parse(b64ToText(j.content));
+      if (res && res.kind === kind) adopt(kind, res.S, res.P);
+    }
+  }
+
+  async function putFile(kind) {
+    const d = D[kind];
+    const body = { message: "Update " + d.file, content: textToB64(serialize(kind)), branch: gh.branch };
+    if (d.sha) body.sha = d.sha;
+    const r = await ghFetch(contentsUrl(d.file), { method: "PUT", body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(await errMsg(r));
+    d.sha = (await r.json()).content.sha; d.dirty = false;
+  }
+
+  // Shrink big phone photos before uploading (max 1800px on the long side).
+  async function shrink(file) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return { blob: file, name: file.name };
+    const url = URL.createObjectURL(file), img = new Image(); img.src = url; await img.decode();
+    const sc = Math.min(1, 1800 / Math.max(img.naturalWidth, img.naturalHeight));
+    if (sc === 1 && file.size < 1.5e6) { URL.revokeObjectURL(url); return { blob: file, name: file.name }; }
+    const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+    const png = file.type === "image/png", ctx = c.getContext("2d");
+    if (!png) { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); }
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise((r) => c.toBlob(r, png ? "image/png" : "image/jpeg", 0.85));
+    URL.revokeObjectURL(url);
+    return { blob, name: file.name.replace(/\.[^.]+$/, "") + (png ? ".png" : ".jpg") };
+  }
+
+  async function uploadFile(file, dir) {
+    let blob = file, name = file.name;
+    if (dir === "images/") { try { const r = await shrink(file); blob = r.blob; name = r.name; } catch (e) { /* upload the original */ } }
+    name = cleanName(name);
+    let path = dir + name;
+    const ex = await ghFetch(contentsUrl(path) + "?ref=" + encodeURIComponent(gh.branch));
+    if (ex.ok) path = dir + name.replace(/(\.[^.]*)?$/, "-" + Date.now().toString(36) + "$1"); // never overwrite an existing file
+    const r = await ghFetch(contentsUrl(path), { method: "PUT", body: JSON.stringify({ message: "Add " + path, content: await blobToB64(blob), branch: gh.branch }) });
+    if (!r.ok) throw new Error(await errMsg(r));
+    return path;
   }
 
   function chooseFile(dir, done) {
-    const i = document.createElement("input"); i.type = "file";
-    if (dir === "images/") i.accept = "image/*";
+    const i = document.createElement("input"); i.type = "file"; if (dir === "images/") i.accept = "image/*";
     i.onchange = async () => {
       const f = i.files[0]; if (!f) return;
-      if (dirHandle) {
-        try {
-          if (!(await ensureAccess(dirHandle))) throw new Error("permission denied");
-          const path = await copyIntoFolder(f, dir);
-          if (path) { done(path); toast("Copied into your " + dir + " folder as “" + path + "”."); }
-          return;
-        } catch (err) { toast("Couldn't copy into the folder (" + err.message + "). Put the file there by hand."); }
-      } else {
-        toast("Folder not connected: click “Open portfolio folder” so files are copied for you. Otherwise put “" + f.name + "” in the " + dir.replace("/", "") + " folder yourself.");
+      if (!gh.token) {
+        done(dir + f.name);
+        return toast("Remember to upload “" + f.name + "” into the " + dir.replace("/", "") + " folder of your GitHub repo (or connect to GitHub and the editor does it for you).");
       }
-      done(dir + cleanName(f.name));
+      try { toast("Uploading…"); const path = await uploadFile(f, dir); done(path); toast("Uploaded " + path); }
+      catch (err) { toast("Upload failed: " + err.message); }
     };
     i.click();
   }
 
+  function refreshButtons() { $("#save").textContent = gh.token ? "Publish" : "Save"; $("#open").hidden = !!gh.token; }
+  function guessRepo() {
+    const h = location.hostname; if (!h.endsWith(".github.io")) return "";
+    const owner = h.split(".")[0], seg = location.pathname.split("/")[1];
+    return owner + "/" + (seg && !/\.html?$/.test(seg) ? seg : owner + ".github.io");
+  }
+  const ghd = $("#ghdlg");
+  $("#gh").addEventListener("click", () => {
+    $("#gh-repo").value = gh.repo || guessRepo(); $("#gh-branch").value = gh.branch || "main"; $("#gh-token").value = gh.token || "";
+    ghd.showModal();
+  });
+  $("#gh-cancel").addEventListener("click", () => ghd.close());
+  $("#gh-disc").addEventListener("click", () => {
+    try { localStorage.removeItem("pe-gh"); } catch (e) {}
+    gh = { repo: "", branch: "main", token: "" }; refreshButtons(); setStatus(); ghd.close(); toast("Disconnected. The token is removed from this browser.");
+  });
+  $("#gh-connect").addEventListener("click", async () => {
+    const next = { repo: $("#gh-repo").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, ""), branch: $("#gh-branch").value.trim() || "main", token: $("#gh-token").value.trim() };
+    if (!/^[\w.-]+\/[\w.-]+$/.test(next.repo) || !next.token) return toast("Enter the repository as owner/name, and paste your token.");
+    if (anyDirty() && !confirm("Connecting loads your files from GitHub and replaces your unsaved changes. Continue?")) return;
+    const prev = gh; gh = next; toast("Connecting…");
+    try {
+      await ghLoadAll(true);
+      try { localStorage.setItem("pe-gh", JSON.stringify(gh)); } catch (e) {}
+      refreshButtons(); setStatus(); ghd.close(); toast("Connected. Publish now saves straight to GitHub.");
+    } catch (err) { gh = prev; toast("Couldn't connect: " + err.message); }
+  });
+
+  /* ---------- clicks ---------- */
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.sel !== undefined) { sel = +b.dataset.sel; return renderAll(); }
-    if (b.id === "site-btn") { sel = "site"; return renderAll(); }
+    const toPanel = () => { if (matchMedia("(max-width:820px)").matches) $("#panel").scrollIntoView({ behavior: "smooth" }); };
+    if (b.dataset.l) { L = b.dataset.l; sel = "site"; renderAll(); return; }
+    if (b.dataset.sel !== undefined) { sel = +b.dataset.sel; renderAll(); return toPanel(); }
+    if (b.id === "site-btn") { sel = "site"; renderAll(); return toPanel(); }
     if (b.id === "addp") {
-      const first = projects[0];
-      projects.unshift(toEdP({ title: "New project", category: first ? first.category : "Personal",
-        date: new Date().toISOString().slice(0, 7), summary: "" }));
-      sel = 0; setDirty(); renderAll(); const t = document.querySelector('[data-f="title"]'); if (t) { t.focus(); t.select(); }
+      const ps = S().projects, first = ps[0];
+      ps.unshift(toEdP(isAlt() ? {} : { title: "New project", category: first ? first.category : "Personal", date: new Date().toISOString().slice(0, 7) }, isAlt()));
+      sel = 0; setDirty(); renderAll(); toPanel(); const t = document.querySelector('[data-f="title"]'); if (t) { t.focus(); t.select(); }
       return;
     }
     const act = b.dataset.act; if (!act) return;
-    const c = cur();
-    if (act === "addrow") { c[b.dataset.arr].push(EMPTY_ROW[b.dataset.arr] ? EMPTY_ROW[b.dataset.arr]() : { label: "", url: "" }); setDirty(); renderPanel(); }
+    if (act === "top") return window.scrollTo({ top: 0, behavior: "smooth" });
+    if (act === "translate") {
+      const m = D.main.projects[+b.dataset.main];
+      D.alt.projects.unshift(toEdP({ like: m.title }, true)); sel = 0; setDirty(); renderAll(); return toPanel();
+    }
+    const c = cur(); if (!c) return;
+    const ps = S().projects;
+    if (act === "addrow") { c[b.dataset.arr].push(EMPTY_ROW[b.dataset.arr]()); setDirty(); renderPanel(); }
     else if (act === "delrow") { c[b.dataset.arr].splice(+b.dataset.i, 1); setDirty(); renderPanel(); }
     else if (act === "pick") chooseFile(b.dataset.dir, (v) => { c[b.dataset.arr][+b.dataset.i][b.dataset.k] = v; setDirty(); renderPanel(); });
     else if (act === "pickf") chooseFile(b.dataset.dir, (v) => { c[b.dataset.f] = v; setDirty(); renderPanel(); });
-    else if (act === "up" && sel > 0) { [projects[sel - 1], projects[sel]] = [projects[sel], projects[sel - 1]]; sel--; setDirty(); renderAll(); }
-    else if (act === "down" && sel < projects.length - 1) { [projects[sel + 1], projects[sel]] = [projects[sel], projects[sel + 1]]; sel++; setDirty(); renderAll(); }
+    else if (act === "up" && sel > 0) { [ps[sel - 1], ps[sel]] = [ps[sel], ps[sel - 1]]; sel--; setDirty(); renderAll(); }
+    else if (act === "down" && sel < ps.length - 1) { [ps[sel + 1], ps[sel]] = [ps[sel], ps[sel + 1]]; sel++; setDirty(); renderAll(); }
     else if (act === "dup") {
       const d = JSON.parse(JSON.stringify(c)); d.title += " (copy)"; d.id = "";
-      projects.splice(sel + 1, 0, d); sel++; setDirty(); renderAll();
+      ps.splice(sel + 1, 0, d); sel++; setDirty(); renderAll();
     }
     else if (act === "delp") {
       if (!confirm("Delete “" + (c.title || "this project") + "”? This can't be undone (until you reload without saving).")) return;
-      projects.splice(sel, 1); sel = projects.length ? Math.min(sel, projects.length - 1) : "site"; setDirty(); renderAll();
+      ps.splice(sel, 1); sel = ps.length ? Math.min(sel, ps.length - 1) : "site"; setDirty(); renderAll();
     }
   });
 
   /* ---------- open / save / copy ---------- */
-  function parse(text) {
-    try {
-      const r = new Function(text + "\n;return { S: typeof SITE !== 'undefined' ? SITE : null, P: typeof PROJECTS !== 'undefined' ? PROJECTS : null };")();
-      if (!r.S || !Array.isArray(r.P)) throw new Error("missing SITE or PROJECTS");
-      return r;
-    } catch (err) { toast("Couldn't read that file: " + err.message); return null; }
-  }
-
-  /* remember the folder between visits (Chrome/Edge) so reconnecting is one click */
-  const idb = () => new Promise((res, rej) => {
-    const r = indexedDB.open("portfolio-editor", 1);
-    r.onupgradeneeded = () => r.result.createObjectStore("kv");
-    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
-  });
-  async function remember(h) { try { const d = await idb(); d.transaction("kv", "readwrite").objectStore("kv").put(h, "dir"); } catch (e) {} }
-  async function recall() {
-    try { const d = await idb(); return await new Promise((res) => { const g = d.transaction("kv").objectStore("kv").get("dir"); g.onsuccess = () => res(g.result || null); g.onerror = () => res(null); }); }
-    catch (e) { return null; }
-  }
-
-  async function connect(h) {
-    let fh;
-    try { fh = await h.getFileHandle("content.js"); }
-    catch (e) { return toast("No content.js in that folder. Pick the folder that contains index.html and content.js."); }
-    const r = parse(await (await fh.getFile()).text());
-    if (!r) return;
-    dirHandle = h; remember(h); adopt(r.S, r.P);
-    setStatus("Connected to “" + h.name + "”. Save and Choose file now write straight into it.");
-  }
-
   $("#open").addEventListener("click", async () => {
-    if (dirty && !confirm("You have unsaved changes. Open a folder anyway?")) return;
-    if (!window.showDirectoryPicker) {
-      return toast("This browser can't write to folders. Use Chrome or Edge on your laptop (Save will download content.js instead).");
+    const load = (res, h) => {
+      if (D[res.kind].dirty && !confirm("You have unsaved changes in the " + D[res.kind].label + " version. Replace them?")) return;
+      if (h) D[res.kind].handle = h;
+      adopt(res.kind, res.S, res.P);
+      setStatus("Opened " + D[res.kind].file + (h ? ". Save will write to it directly." : "."));
+    };
+    if (window.showOpenFilePicker) {
+      try {
+        const [h] = await window.showOpenFilePicker({ types: [{ description: "content.js or content-en.js", accept: { "text/javascript": [".js"] } }] });
+        const res = parse(await (await h.getFile()).text()); if (res) load(res, h);
+      } catch (err) { /* cancelled */ }
+    } else {
+      const i = document.createElement("input"); i.type = "file"; i.accept = ".js";
+      i.onchange = async () => { const res = i.files[0] && parse(await i.files[0].text()); if (res) load(res, null); };
+      i.click();
     }
-    try {
-      const old = dirHandle || await recall();
-      if (old && (await ensureAccess(old).catch(() => false)) && confirm("Reconnect to the folder “" + old.name + "”?\n\nOK = yes, Cancel = pick a different folder")) {
-        return connect(old);
-      }
-      connect(await window.showDirectoryPicker({ id: "portfolio", mode: "readwrite" }));
-    } catch (err) { /* cancelled */ }
   });
 
-  function checkProblems() {
-    const bad = projects.filter((p) => !p.title.trim() || !p.category.trim());
-    return bad.length ? "Some projects have no title or category (they will look broken on the site). Save anyway?" : "";
+  function problems() {
+    const bad = D.main.projects.some((p) => !p.title.trim() || !p.category.trim()) ||
+      D.alt.projects.some((p) => !p.like.trim() && (!p.title.trim() || !p.category.trim()));
+    return bad ? "Some projects have no title or category (they will look broken on the site). Save anyway?" : "";
   }
 
   $("#save").addEventListener("click", async () => {
-    const w = checkProblems(); if (w && !confirm(w)) return;
-    const text = serialize();
-    if (dirHandle) {
+    const kinds = ["main", "alt"].filter((k) => D[k].dirty);
+    if (!kinds.length) return toast("No changes to " + (gh.token ? "publish" : "save") + ".");
+    const w = problems(); if (w && !confirm(w)) return;
+    if (gh.token) {
       try {
-        if (!(await ensureAccess(dirHandle))) throw new Error("permission denied");
-        const fh = await dirHandle.getFileHandle("content.js", { create: true });
-        const ws = await fh.createWritable(); await ws.write(text); await ws.close();
-        dirty = false; setStatus("Saved to " + dirHandle.name + "/content.js just now");
-        return toast("Saved into your folder. Refresh index.html to see it; upload to GitHub to publish.");
-      } catch (err) { toast("Couldn't write to the folder (" + err.message + "), downloading instead."); }
+        toast("Publishing…");
+        for (const k of kinds) await putFile(k);
+        setStatus("Published. The live site updates in about a minute.");
+        return toast("Published to GitHub. The live site updates in about a minute (refresh if you don't see it).");
+      } catch (err) { setStatus(); return toast("Couldn't publish: " + err.message); }
     }
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([text], { type: "text/javascript" })); a.download = "content.js";
-    document.body.appendChild(a); a.click(); a.remove();
-    dirty = false; setStatus("Downloaded content.js");
-    toast("Downloaded content.js. Replace the old one in your portfolio folder, then upload it to GitHub.");
+    for (const k of kinds) {
+      const d = D[k], text = serialize(k);
+      if (d.handle) {
+        try {
+          const ws = await d.handle.createWritable(); await ws.write(text); await ws.close();
+          d.dirty = false; continue;
+        } catch (err) { toast("Couldn't write to " + d.file + ", downloading instead."); }
+      }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([text], { type: "text/javascript" })); a.download = d.file;
+      document.body.appendChild(a); a.click(); a.remove(); d.dirty = false;
+    }
+    setStatus("Saved " + kinds.map((k) => D[k].file).join(" and "));
+    toast("Saved. If a file was downloaded, replace the old one in your folder, then upload it to GitHub.");
   });
 
   $("#copy").addEventListener("click", async () => {
-    const text = serialize();
-    try { await navigator.clipboard.writeText(text); toast("Copied. On GitHub, open content.js, select all, paste, and commit."); }
+    const text = serialize(L), msg = "Copied " + D[L].file + ". On GitHub, open it, select all, paste, and commit.";
+    try { await navigator.clipboard.writeText(text); toast(msg); }
     catch (err) {
       const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
-      document.execCommand("copy"); ta.remove(); toast("Copied. On GitHub, open content.js, select all, paste, and commit.");
+      document.execCommand("copy"); ta.remove(); toast(msg);
     }
   });
 
-  window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+  window.addEventListener("beforeunload", (e) => { if (anyDirty()) { e.preventDefault(); e.returnValue = ""; } });
 
   /* ---------- start ---------- */
-  if (typeof SITE !== "undefined" && typeof PROJECTS !== "undefined") {
-    adopt(JSON.parse(JSON.stringify(SITE)), JSON.parse(JSON.stringify(PROJECTS)));
-    setStatus("Loaded content.js (read-only). Click “Open portfolio folder” to enable saving.");
-  } else {
-    adopt({}, []); setStatus("content.js not found next to this file. Click “Open portfolio folder”.");
-  }
+  try { const saved = JSON.parse(localStorage.getItem("pe-gh") || "null"); if (saved && saved.token) gh = Object.assign(gh, saved); } catch (e) {}
+  const clone = (x) => JSON.parse(JSON.stringify(x));
+  if (typeof SITE !== "undefined" && typeof PROJECTS !== "undefined") adopt("main", clone(SITE), clone(PROJECTS)); else adopt("main", {}, []);
+  if (typeof SITE_EN !== "undefined" && typeof PROJECTS_EN !== "undefined") adopt("alt", clone(SITE_EN), clone(PROJECTS_EN)); else adopt("alt", {}, []);
+  setStatus(typeof PROJECTS !== "undefined" ? "Loaded content.js" : "content.js not found next to this file. Click “Open file” or connect to GitHub.");
+  refreshButtons();
+  if (gh.token) ghLoadAll(false).then(() => setStatus()).catch((err) => toast("Couldn't load from GitHub: " + err.message));
 })();
 </script>
 </body>
